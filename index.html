@@ -159,6 +159,8 @@
                     <option value="">-- Pilih --</option>
                     <option value="PENGETUA">PENGETUA</option>
                     <option value="GURU BESAR">GURU BESAR</option>
+                    <option value="PPD">PPD</option>
+                    <option value="KETUA JABATAN">KETUA JABATAN</option>
                   </select>
                 </div>
               </div>
@@ -315,12 +317,12 @@
             
               <div class="form-row two-col">
                 <div class="form-group">
-                  <label>Poskod *</label>
-                  <input id="poskod_p" class="form-control" placeholder="27300" required />
+                  <label>Poskod &amp; Daerah *</label>
+                  <input id="poskod_p" class="form-control" placeholder="27300 Kuantan" required />
                 </div>
                 <div class="form-group">
-                  <label>Daerah *</label>
-                  <input id="negeri_p" class="form-control" placeholder="Kuantan" required />
+                  <label>Negeri *</label>
+                  <input id="negeri_p" class="form-control" placeholder="Pahang" required />
                 </div>
               </div>
             
@@ -370,10 +372,14 @@
                 </div>
               </div>
             
-              <div class="form-row">
+              <div class="form-row two-col">
                 <div class="form-group">
-                  <label>Tarikh Program Laksana *</label>
+                  <label>Tarikh Program Mula *</label>
                   <input id="tarikhLaksana_p" class="form-control" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label>Tarikh Program Tamat *</label>
+                  <input id="tarikhTamat_p" class="form-control" type="date" required />
                 </div>
               </div>
             
@@ -504,12 +510,12 @@
 
   <div class="form-row two-col">
     <div class="form-group">
-      <label>Poskod *</label>
-      <input id="poskod_a" class="form-control" placeholder="25000" required />
+      <label>Poskod &amp; Daerah *</label>
+      <input id="poskod_a" class="form-control" placeholder="25000 Kuantan" required />
     </div>
     <div class="form-group">
-      <label>Daerah Agensi *</label>
-      <input id="daerahAgensi_a" class="form-control" placeholder="Lipis" required />
+      <label>Negeri *</label>
+      <input id="daerahAgensi_a" class="form-control" placeholder="Pahang" required />
     </div>
   </div>
 
