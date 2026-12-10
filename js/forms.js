@@ -428,6 +428,7 @@ function collectFormData(kategori) {
     ? document.getElementById('fasilitiLainLainText_p').value
     : namaFasiliti;
   data.tarikhProgramLaksana = document.getElementById('tarikhLaksana_p').value;
+  data.tarikhProgramTamat = document.getElementById('tarikhTamat_p').value;
   
   // Penghubung
   data.namaPenghubung = document.getElementById('namaPenghubung_p').value.trim();
@@ -643,7 +644,7 @@ function clearForm(kategori) {
       'kodSekolah_p', 'namaSekolah_p', 'daerah_p', 'peringkat_p',
       'jawatanKetua_p', 'namaPemohon_p', 'alamatBaris1_p', 'alamatBaris2_p',
       'poskod_p', 'negeri_p', 'tajukSurat_p', 'noRujSurat_p', 'tarikhSurat_p',
-      'namaFasiliti_p', 'tarikhLaksana_p', 'namaPenghubung_p', 
+      'namaFasiliti_p', 'tarikhLaksana_p', 'tarikhTamat_p', 'namaPenghubung_p', 
       'emailPenghubung_p', 'telefonPenghubung_p'
     ];
     
