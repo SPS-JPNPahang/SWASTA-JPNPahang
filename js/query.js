@@ -55,7 +55,7 @@ if (result.success && result.data) {
   if (queryApps.length === 0) {
     queryResultDiv.innerHTML = `
       <div class="no-data">
-        <i class="fas fa-inbox" style="font-size:3rem; color:#ccc;"></i>
+        <i class="fas fa-inbox" style="font-size:2.5rem; color:#B23A2A;"></i>
         <p>Tiada permohonan Query untuk ${input}</p>
       </div>
     `;
@@ -69,7 +69,7 @@ if (result.success && result.data) {
  else {
       queryResultDiv.innerHTML = `
         <div class="no-data">
-          <i class="fas fa-exclamation-triangle" style="font-size:3rem; color:#ccc;"></i>
+          <i class="fas fa-exclamation-triangle" style="font-size:2.5rem; color:#B23A2A;"></i>
           <p>Tidak dijumpai</p>
         </div>
       `;
@@ -98,20 +98,20 @@ function displayQueryResults(applications) {
           <h3><i class="fas fa-file-alt"></i> ${app.RequestID}</h3>
           <span class="status-badge query">${app.Status}</span>
         </div>
+        <div class="app-meta">
+          <div><small>Kategori</small><b>${app.Kategori}</b></div>
+          <div><small>Kod Sekolah</small><b>${app.KodSekolah || '-'}</b></div>
+          <div><small>Tarikh Hantar</small><b>${formatDate(app.TarikhHantar)}</b></div>
+        </div>
         <div class="query-body">
-          <p><strong>Kategori:</strong> ${app.Kategori}</p>
-          <p><strong>Kod Sekolah:</strong> ${app.KodSekolah || '-'}</p>
           <p><strong>Nama Sekolah:</strong> ${app.NamaSekolah || '-'}</p>
-          <p><strong>Tarikh Hantar:</strong> ${formatDate(app.TarikhHantar)}</p>
-          <div class="query-note">
-            <strong><i class="fas fa-comment-dots"></i> Catatan Pegawai:</strong><br>
-            <div style="background: #FEF3C7; padding: 0.75rem; border-radius: 5px; margin-top: 0.5rem;">
-              ${catatan}
-            </div>
+          <div class="action-box">
+            <h5><i class="fas fa-comment-dots"></i> CATATAN PEGAWAI</h5>
+            <div class="note-box" style="margin:0;">${catatan}</div>
           </div>
         </div>
         <div class="query-footer">
-          <h4 style="margin-bottom:1rem;"><i class="fas fa-upload"></i> Hantar Semula Dokumen (Opsional)</h4>
+          <h4><i class="fas fa-upload"></i> HANTAR SEMULA DOKUMEN (OPSIONAL)</h4>
           
           <div class="query-upload">
             <label>Surat Permohonan (PDF)</label>
@@ -129,7 +129,7 @@ function displayQueryResults(applications) {
           </div>
           
           <button class="btn-primary" onclick="resubmitQuery('${app.RequestID}')">
-            <i class="fas fa-paper-plane"></i> Hantar Semula
+            <i class="fas fa-paper-plane"></i> HANTAR SEMULA
           </button>
         </div>
       </div>

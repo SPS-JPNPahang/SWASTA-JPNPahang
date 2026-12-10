@@ -101,6 +101,23 @@ function showFormFor(kategori) {
 // Listen to kategori change
 kategoriEl.addEventListener('change', (e) => {
   showFormFor(e.target.value);
+  syncKategoriCards(e.target.value);
+});
+
+/* ===== KAD KATEGORI (ganti paparan menu pilihan) ===== */
+function syncKategoriCards(kategori) {
+  document.querySelectorAll('.cat-card').forEach(card => {
+    card.classList.toggle('active', card.getAttribute('data-kategori') === kategori);
+  });
+}
+
+document.querySelectorAll('.cat-card').forEach(card => {
+  card.addEventListener('click', function() {
+    const kategori = this.getAttribute('data-kategori');
+    if (kategoriEl.value === kategori) return;
+    kategoriEl.value = kategori;
+    kategoriEl.dispatchEvent(new Event('change'));
+  });
 });
 
 /* ===== HELPER FUNCTIONS ===== */
@@ -565,12 +582,13 @@ if (kategori === 'Kenamaan') {
         title: 'Berjaya!',
         html: `
           <p>Permohonan anda telah berjaya dihantar.</p>
-          <p><strong>Request ID:</strong> <span style="color:#D4AF37; font-size:1.5rem;">${result.requestId}</span></p>
-          <p style="font-size:0.9rem; color:#666;">Sila simpan Request ID ini untuk semakan status.</p>
-          <p style="margin-top:0.75rem; font-size:0.9rem; color:#92400E;">
+          <div class="kicker" style="color:#1B1B1B; margin-top:12px;">Request ID</div>
+          <div class="swal-id">${result.requestId}</div>
+          <p style="font-size:13px;">Sila simpan Request ID ini untuk semakan status.</p>
+          <div class="swal-info">
             E-mel pengesahan telah dihantar ke alamat e-mel yang diisi dalam borang.
             Sila periksa <strong>"Inbox"</strong> atau <strong>"Spam"</strong>.
-          </p>
+          </div>
         `,
         confirmButtonColor: '#D4AF37',
         confirmButtonText: 'OK'
@@ -583,6 +601,7 @@ if (kategori === 'Kenamaan') {
       // Reset kategori to first option
       kategoriEl.value = 'Kenamaan';
       showFormFor('Kenamaan');
+      syncKategoriCards('Kenamaan');
       
     } else {
       // ERROR

@@ -95,12 +95,15 @@ function showDashboard() {
   pegawaiLoginDiv.style.display = 'none';
   pegawaiDashboardDiv.style.display = 'block';
 
-  const dashboardTitle = document.querySelector('.dashboard-header h2');
+  const dashboardTitle = document.querySelector('#pegawai-dashboard .dashboard-header h2');
+  const dashboardRole = document.querySelector('#pegawai-dashboard .dash-role');
 
   if (currentOfficerRole === 'semak') {
-    dashboardTitle.innerHTML = '<i class="fas fa-tachometer-alt"></i> Dashboard Pegawai Semak';
+    dashboardTitle.innerHTML = 'DASHBOARD PEGAWAI SEMAK';
+    if (dashboardRole) dashboardRole.textContent = 'Pegawai Semak';
   } else {
-    dashboardTitle.innerHTML = '<i class="fas fa-crown"></i> Dashboard Timbalan Pengarah';
+    dashboardTitle.innerHTML = 'DASHBOARD TIMBALAN PENGARAH';
+    if (dashboardRole) dashboardRole.textContent = 'Timbalan Pengarah · Kelulusan';
   }
 
   loadApplications();
@@ -121,7 +124,7 @@ btnPegawaiLogout.addEventListener('click', () => {
   currentOfficerRole = null;
   currentApplications = [];
   pegawaiPasswordInput.value = '';
-  pegawaiLoginDiv.style.display = 'block';
+  pegawaiLoginDiv.style.display = 'flex';
   pegawaiDashboardDiv.style.display = 'none';
 
   Swal.fire({
@@ -144,7 +147,7 @@ if (btnPpdLogout) {
     ppdAllData = [];
     ppdFilteredData = [];
     pegawaiPasswordInput.value = '';
-    pegawaiLoginDiv.style.display = 'block';
+    pegawaiLoginDiv.style.display = 'flex';
     
     const ppdDashboard = document.getElementById('ppd-dashboard');
     if (ppdDashboard) ppdDashboard.style.display = 'none';
@@ -383,7 +386,7 @@ function applyFilters() {
 /* ========================= TABLE BUILDER ========================== */
 function buildTableHtml(items, role, statusLabel) {
   if (!items || items.length === 0) {
-    return `<p class="text-center" style="color:#666; padding:2rem;">
+    return `<p class="no-data">
       Tiada permohonan ${statusLabel || ''} ditemui.
     </p>`;
   }
@@ -411,8 +414,8 @@ function buildTableHtml(items, role, statusLabel) {
     const showLinkSurat = (statusLower === 'lulus' || statusLower === 'tolak') && app.SuratURL;
     
     const linkSurat = showLinkSurat
-      ? `<a href="${app.SuratURL}" target="_blank" class="btn-table btn-view" style="font-size:0.9rem;">
-          <i class="fas fa-file-pdf"></i> Lihat
+      ? `<a href="${app.SuratURL}" target="_blank" class="btn-table btn-surat">
+          <i class="fas fa-file-pdf"></i> LIHAT
          </a>`
       : '-';
 
@@ -441,9 +444,9 @@ function buildTableHtml(items, role, statusLabel) {
   
   if (approveCount > 0) {
     html += `
-      <div style="margin-top:1rem; text-align:right;">
+      <div class="bulk-bar">
         <button class="btn-primary" onclick="bulkApprove()">
-          <i class="fas fa-check-double"></i> Lulus Semua (${approveCount})
+          <i class="fas fa-check-double"></i> LULUS SEMUA (${approveCount})
         </button>
       </div>
     `;
@@ -493,7 +496,7 @@ function getActionButtons(app, role) {
   // TIMBALAN PENGARAH
   else {
     return `
-      <button class="btn-table btn-approve" onclick="approveLetter('${app.RequestID}', 'Lulus')">
+      <button class="btn-table btn-approve btn-lulus" onclick="approveLetter('${app.RequestID}', 'Lulus')">
         <i class="fas fa-check-circle"></i> Lulus
       </button>
     `;
@@ -548,8 +551,8 @@ function showFullDetails(data) {
   let html = '<div style="max-height:500px; overflow-y:auto; text-align:left;">';
   
   // ⭐ BASIC INFO TABLE
-  html += '<h4 style="color:#D4AF37; margin-bottom:0.5rem;">Maklumat Permohonan</h4>';
-  html += '<table style="width:100%; margin-bottom:1.5rem;">';
+  html += '<div class="swal-sub" style="margin-top:0;">MAKLUMAT PERMOHONAN</div>';
+  html += '<table class="swal-kv">';
 
   Object.keys(data).forEach(key => {
     // Skip file columns - akan display separate
@@ -560,8 +563,8 @@ function showFullDetails(data) {
     const value = data[key] || '-';
     html += `
       <tr>
-        <td style="padding:8px; font-weight:600; width:40%; border-bottom:1px solid #eee;">${key}</td>
-        <td style="padding:8px; width:60%; border-bottom:1px solid #eee;">${value}</td>
+        <td>${key}</td>
+        <td>${value}</td>
       </tr>
     `;
   });
@@ -569,8 +572,8 @@ function showFullDetails(data) {
   html += '</table>';
 
   // ⭐ FILES SECTION - Ambil dari data terus
-  html += '<div style="padding:1rem; background:#F3F4F6; border-radius:8px;">';
-  html += '<h4 style="color:#D4AF37; margin:0 0 1rem 0;"><i class="fas fa-paperclip"></i> Dokumen Dimuat Naik</h4>';
+  html += '<div>';
+  html += '<div class="swal-sub">DOKUMEN DIMUAT NAIK</div>';
 
   let hasFiles = false;
   let fileCount = 0;
@@ -590,25 +593,23 @@ function showFullDetails(data) {
       fileCount++;
       
       html += `
-        <div style="padding:0.75rem; background:white; margin-bottom:0.5rem; border-radius:5px; border-left:3px solid #3B82F6;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-            <span style="color:#374151; font-size:0.9rem; flex:1;">
-              <i class="fas fa-file-pdf" style="color:#EF4444;"></i> 
-              ${fileCount}. ${field.label}
-            </span>
-            <a href="${fileUrl}" target="_blank" style="padding:0.5rem 1rem; background:#3B82F6; color:white; text-decoration:none; border-radius:4px; font-size:0.85rem; white-space:nowrap;">
-              <i class="fas fa-external-link-alt"></i> Buka
-            </a>
-          </div>
+        <div class="swal-doc">
+          <span>
+            <i class="fas fa-file-pdf"></i>
+            ${fileCount}. ${field.label}
+          </span>
+          <a href="${fileUrl}" target="_blank" class="btn-table btn-view">
+            <i class="fas fa-external-link-alt"></i> BUKA
+          </a>
         </div>
       `;
     }
   });
 
   if (!hasFiles) {
-    html += '<p style="color:#9CA3AF; font-style:italic; text-align:center; padding:1rem;">Tiada dokumen dimuat naik</p>';
+    html += '<p class="no-data" style="padding:1rem;">Tiada dokumen dimuat naik</p>';
   } else {
-    html += `<p style="color:#6B7280; font-size:0.85rem; margin-top:0.5rem;">Jumlah: ${fileCount} dokumen</p>`;
+    html += `<p style="font-size:12px;">Jumlah: ${fileCount} dokumen</p>`;
   }
 
   html += '</div>'; // Close files section
@@ -632,7 +633,8 @@ async function sendQuery(requestId) {
     showCancelButton: true,
     confirmButtonText: 'Hantar Query',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#F97316'
+    confirmButtonColor: '#E3A72F',
+    customClass: { confirmButton: 'btn-swal-mustard' }
   });
 
   if (!note || !note.trim()) return;
@@ -677,21 +679,22 @@ async function sahkan(requestId) {
   const { value: formValues } = await Swal.fire({
     title: 'Sahkan Permohonan',
     html: `
-      <div style="text-align:left; padding:1rem;">
-        <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Jilid *</label>
-        <input id="sjilid" class="swal2-input" type="text" placeholder="Contoh: 1" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600;">Bil Surat *</label>
-        <input id="sbil" class="swal2-input" type="text" placeholder="Contoh: 100/2025" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600;">Tarikh Surat *</label>
-        <input id="starikh" class="swal2-input" type="date" style="margin-top:0;">
+      <div class="swal-form">
+        <label>Jilid <em>*</em></label>
+        <input id="sjilid" class="swal2-input" type="text" placeholder="Contoh: 1">
+
+        <label>Bil Surat <em>*</em></label>
+        <input id="sbil" class="swal2-input" type="text" placeholder="Contoh: 100/2025">
+
+        <label>Tarikh Surat <em>*</em></label>
+        <input id="starikh" class="swal2-input" type="date">
       </div>
     `,
     showCancelButton: true,
     confirmButtonText: 'Sahkan',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#8B5CF6',
+    confirmButtonColor: '#2F5D8A',
+    customClass: { confirmButton: 'btn-swal-blue' },
     preConfirm: () => {
       const jilid = document.getElementById('sjilid').value.trim();
       const bilSurat = document.getElementById('sbil').value.trim();
@@ -748,15 +751,13 @@ async function pilihKeputusan(requestId, jilid, bilSurat, tarikhSurat) {
   const { value: keputusan } = await Swal.fire({
     title: 'Keputusan Permohonan',
     html: `
-      <div style="text-align:left; padding:1rem;">
-        <p style="margin-bottom:1rem; color:#666;">
-          <strong>Maklumat Permohonan:</strong><br>
-          Jilid: <span style="color:#000;">${jilid}</span><br>
-          Bil Surat: <span style="color:#000;">${bilSurat}</span><br>
-          Tarikh: <span style="color:#000;">${tarikhSurat}</span>
-        </p>
-        <hr style="margin:1rem 0;">
-        <p style="font-weight:600; margin-bottom:1rem;">Pilih tindakan:</p>
+      <div class="swal-form">
+        <table class="swal-kv">
+          <tr><td>Jilid</td><td>${jilid}</td></tr>
+          <tr><td>Bil Surat</td><td>${bilSurat}</td></tr>
+          <tr><td>Tarikh</td><td>${tarikhSurat}</td></tr>
+        </table>
+        <p style="font-weight:700; margin-top:12px;">Pilih tindakan:</p>
       </div>
     `,
     showDenyButton: true,
@@ -764,9 +765,10 @@ async function pilihKeputusan(requestId, jilid, bilSurat, tarikhSurat) {
     confirmButtonText: '<i class="fas fa-check"></i> Terima',
     denyButtonText: '<i class="fas fa-times"></i> Tolak',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#10B981',
-    denyButtonColor: '#EF4444',
-    cancelButtonColor: '#6B7280'
+    confirmButtonColor: '#2F6B3B',
+    denyButtonColor: '#B23A2A',
+    cancelButtonColor: '#5A5346',
+    customClass: { confirmButton: 'btn-swal-green' }
   });
 
   if (keputusan === true) {
@@ -783,19 +785,18 @@ async function mintaSebabTolak(requestId, jilid, bilSurat, tarikhSurat) {
   const { value: formValues } = await Swal.fire({
     title: 'Sebab Penolakan',
     html: `
-      <div style="text-align:left; padding:1rem;">
-        <label style="display:block; margin-bottom:0.5rem; font-weight:600; color:#EF4444;">
-          Nyatakan Sebab Penolakan *
-        </label>
-        <textarea id="sebab_tolak" class="swal2-textarea" placeholder="Nyatakan sebab penolakan dengan jelas..." 
-          style="width:100%; min-height:120px; margin-top:0;"></textarea>
-        <small style="color:#666;">Sebab ini akan dimasukkan dalam surat penolakan</small>
+      <div class="swal-form">
+        <label>Nyatakan Sebab Penolakan <em>*</em></label>
+        <textarea id="sebab_tolak" class="swal2-textarea" placeholder="Nyatakan sebab penolakan dengan jelas..."
+          style="min-height:120px;"></textarea>
+        <small>Sebab ini akan dimasukkan dalam surat penolakan</small>
       </div>
     `,
     showCancelButton: true,
     confirmButtonText: 'Hantar ke TP',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#EF4444',
+    confirmButtonColor: '#B23A2A',
+    customClass: { confirmButton: 'btn-swal-red' },
     preConfirm: () => {
       const sebabPenolakan = document.getElementById('sebab_tolak').value.trim();
 
@@ -823,7 +824,8 @@ async function mintaSebabTolak(requestId, jilid, bilSurat, tarikhSurat) {
     showCancelButton: true,
     confirmButtonText: 'Ya, Tolak',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#EF4444'
+    confirmButtonColor: '#B23A2A',
+    customClass: { confirmButton: 'btn-swal-red' }
   });
 
   if (!confirm.isConfirmed) return;
@@ -876,28 +878,27 @@ async function tolakPremis(requestId) {
   const { value: formValues } = await Swal.fire({
     title: 'Tolak Permohonan Premis',
     html: `
-      <div style="text-align:left; padding:1rem;">
-        <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Jilid *</label>
-        <input id="tjilid" class="swal2-input" type="text" placeholder="Contoh: 1" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600;">Bil Surat *</label>
-        <input id="tbil" class="swal2-input" type="text" placeholder="Contoh: 100/2025" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600;">Tarikh Surat *</label>
-        <input id="ttarikh" class="swal2-input" type="date" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600; color:#EF4444;">
-          Sebab Penolakan *
-        </label>
-        <textarea id="sebab_tolak" class="swal2-textarea" placeholder="Nyatakan sebab penolakan dengan jelas..." 
-          style="width:100%; min-height:120px; margin-top:0;"></textarea>
-        <small style="color:#666;">Sebab ini akan dimasukkan dalam surat penolakan</small>
+      <div class="swal-form">
+        <label>Jilid <em>*</em></label>
+        <input id="tjilid" class="swal2-input" type="text" placeholder="Contoh: 1">
+
+        <label>Bil Surat <em>*</em></label>
+        <input id="tbil" class="swal2-input" type="text" placeholder="Contoh: 100/2025">
+
+        <label>Tarikh Surat <em>*</em></label>
+        <input id="ttarikh" class="swal2-input" type="date">
+
+        <label>Sebab Penolakan <em>*</em></label>
+        <textarea id="sebab_tolak" class="swal2-textarea" placeholder="Nyatakan sebab penolakan dengan jelas..."
+          style="min-height:120px;"></textarea>
+        <small>Sebab ini akan dimasukkan dalam surat penolakan</small>
       </div>
     `,
     showCancelButton: true,
     confirmButtonText: 'Tolak Permohonan',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#EF4444',
+    confirmButtonColor: '#B23A2A',
+    customClass: { confirmButton: 'btn-swal-red' },
     preConfirm: () => {
       const jilid = document.getElementById('tjilid').value.trim();
       const bilSurat = document.getElementById('tbil').value.trim();
@@ -933,7 +934,8 @@ async function tolakPremis(requestId) {
     showCancelButton: true,
     confirmButtonText: 'Ya, Tolak',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#EF4444'
+    confirmButtonColor: '#B23A2A',
+    customClass: { confirmButton: 'btn-swal-red' }
   });
 
   if (!confirm.isConfirmed) return;
@@ -979,28 +981,27 @@ async function tolakAgensi(requestId) {
   const { value: formValues } = await Swal.fire({
     title: 'Tolak Permohonan Agensi',
     html: `
-      <div style="text-align:left; padding:1rem;">
-        <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Jilid *</label>
-        <input id="tjilid" class="swal2-input" type="text" placeholder="Contoh: 1" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600;">Bil Surat *</label>
-        <input id="tbil" class="swal2-input" type="text" placeholder="Contoh: 100/2025" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600;">Tarikh Surat *</label>
-        <input id="ttarikh" class="swal2-input" type="date" style="margin-top:0;">
-        
-        <label style="display:block; margin-bottom:0.5rem; margin-top:1rem; font-weight:600; color:#EF4444;">
-          Sebab Penolakan *
-        </label>
-        <textarea id="sebab_tolak" class="swal2-textarea" placeholder="Nyatakan sebab penolakan dengan jelas..." 
-          style="width:100%; min-height:120px; margin-top:0;"></textarea>
-        <small style="color:#666;">Sebab ini akan dimasukkan dalam surat penolakan</small>
+      <div class="swal-form">
+        <label>Jilid <em>*</em></label>
+        <input id="tjilid" class="swal2-input" type="text" placeholder="Contoh: 1">
+
+        <label>Bil Surat <em>*</em></label>
+        <input id="tbil" class="swal2-input" type="text" placeholder="Contoh: 100/2025">
+
+        <label>Tarikh Surat <em>*</em></label>
+        <input id="ttarikh" class="swal2-input" type="date">
+
+        <label>Sebab Penolakan <em>*</em></label>
+        <textarea id="sebab_tolak" class="swal2-textarea" placeholder="Nyatakan sebab penolakan dengan jelas..."
+          style="min-height:120px;"></textarea>
+        <small>Sebab ini akan dimasukkan dalam surat penolakan</small>
       </div>
     `,
     showCancelButton: true,
     confirmButtonText: 'Tolak Permohonan',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#EF4444',
+    confirmButtonColor: '#B23A2A',
+    customClass: { confirmButton: 'btn-swal-red' },
     preConfirm: () => {
       const jilid = document.getElementById('tjilid').value.trim();
       const bilSurat = document.getElementById('tbil').value.trim();
@@ -1035,7 +1036,8 @@ async function tolakAgensi(requestId) {
     showCancelButton: true,
     confirmButtonText: 'Ya, Tolak',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#EF4444'
+    confirmButtonColor: '#B23A2A',
+    customClass: { confirmButton: 'btn-swal-red' }
   });
 
   if (!confirm.isConfirmed) return;
@@ -1079,7 +1081,7 @@ async function tolakAgensi(requestId) {
 /* ========================= LULUS / TOLAK ========================== */
 async function approveLetter(requestId, action) {
   const txt = action === 'Lulus' ? 'Luluskan' : 'Tolak';
-  const color = action === 'Lulus' ? '#10B981' : '#EF4444';
+  const color = action === 'Lulus' ? '#2F6B3B' : '#B23A2A';
 
   const confirm = await Swal.fire({
     title: `${txt} permohonan ini?`,
@@ -1088,7 +1090,8 @@ async function approveLetter(requestId, action) {
     showCancelButton: true,
     confirmButtonText: txt,
     cancelButtonText: 'Batal',
-    confirmButtonColor: color
+    confirmButtonColor: color,
+    customClass: { confirmButton: action === 'Lulus' ? 'btn-swal-green' : 'btn-swal-red' }
   });
 
   if (!confirm.isConfirmed) return;
@@ -1154,7 +1157,8 @@ async function bulkApprove() {
     showCancelButton: true,
     confirmButtonText: 'Ya, Lulus Semua',
     cancelButtonText: 'Batal',
-    confirmButtonColor: '#10B981'
+    confirmButtonColor: '#2F6B3B',
+    customClass: { confirmButton: 'btn-swal-green' }
   });
 
   if (!confirm.isConfirmed) return;
@@ -1213,9 +1217,9 @@ function showPpdDashboard() {
   const dashboardTitle = document.getElementById('ppd-dashboard-title');
   if (dashboardTitle) {
     if (currentPpdDaerah === 'NEGERI') {
-      dashboardTitle.innerHTML = '<i class="fas fa-map"></i> Dashboard PPD Negeri Pahang';
+      dashboardTitle.innerHTML = 'DASHBOARD PPD NEGERI PAHANG';
     } else {
-      dashboardTitle.innerHTML = '<i class="fas fa-map-marker-alt"></i> Dashboard PPD ' + currentPpdDaerah;
+      dashboardTitle.innerHTML = 'DASHBOARD PPD — ' + currentPpdDaerah;
     }
   }
   
@@ -1329,36 +1333,20 @@ function displayPpdStats(data) {
   const statsDiv = document.getElementById('ppd-stats-cards');
   if (!statsDiv) return;
   
+  const card = (value, label, color) => `
+    <div class="stat-card" style="--stat-color:${color};">
+      <div class="stat-num">${value}</div>
+      <div class="stat-label">${label}</div>
+    </div>
+  `;
+
   statsDiv.innerHTML = `
-    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-      <div style="font-size: 2.5rem; font-weight: bold;">${total}</div>
-      <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">JUMLAH</div>
-    </div>
-    
-    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-      <div style="font-size: 2.5rem; font-weight: bold;">${baru}</div>
-      <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">BARU</div>
-    </div>
-    
-    <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-      <div style="font-size: 2.5rem; font-weight: bold;">${query}</div>
-      <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">QUERY</div>
-    </div>
-    
-    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-      <div style="font-size: 2.5rem; font-weight: bold;">${disahkan}</div>
-      <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">DISAHKAN</div>
-    </div>
-    
-    <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-      <div style="font-size: 2.5rem; font-weight: bold;">${lulus}</div>
-      <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">LULUS</div>
-    </div>
-    
-    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-      <div style="font-size: 2.5rem; font-weight: bold;">${tolak}</div>
-      <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">DITOLAK</div>
-    </div>
+    ${card(total, 'JUMLAH', '#1B1B1B')}
+    ${card(baru, 'BARU', '#8A8170')}
+    ${card(query, 'QUERY', '#E3A72F')}
+    ${card(disahkan, 'DISAHKAN', '#2F5D8A')}
+    ${card(lulus, 'LULUS', '#2F6B3B')}
+    ${card(tolak, 'DITOLAK', '#B23A2A')}
   `;
 }
 
@@ -1374,22 +1362,22 @@ function displayPpdCategoryBreakdown(data) {
   const createBar = (label, value, total, color) => {
     const percentage = ((value / total) * 100).toFixed(1);
     return `
-      <div style="margin-bottom: 1.5rem;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-          <span style="font-weight: 600;">${label}</span>
-          <span style="color: #666;">${value} (${percentage}%)</span>
+      <div class="bar-row">
+        <div class="bar-top">
+          <span>${label}</span>
+          <span>${value} (${percentage}%)</span>
         </div>
-        <div style="background: #E5E7EB; height: 30px; border-radius: 5px; overflow: hidden;">
-          <div style="background: ${color}; height: 100%; width: ${percentage}%; transition: width 0.3s ease;"></div>
+        <div class="bar-track">
+          <div class="bar-fill" style="background: ${color}; width: ${percentage}%;"></div>
         </div>
       </div>
     `;
   };
   
   categoryDiv.innerHTML = `
-    ${createBar('Kenamaan', kenamaan, total, '#D4AF37')}
-    ${createBar('Agensi', agensi, total, '#3B82F6')}
-    ${createBar('Premis', premis, total, '#10B981')}
+    ${createBar('Kenamaan', kenamaan, total, '#B23A2A')}
+    ${createBar('Agensi', agensi, total, '#E3A72F')}
+    ${createBar('Premis', premis, total, '#1B1B1B')}
   `;
 }
 
@@ -1398,7 +1386,7 @@ function displayPpdApplicationsTable(data) {
   if (!tableDiv) return;
   
   if (data.length === 0) {
-    tableDiv.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">Tiada permohonan ditemui.</p>';
+    tableDiv.innerHTML = '<p class="no-data">Tiada permohonan ditemui.</p>';
     return;
   }
   

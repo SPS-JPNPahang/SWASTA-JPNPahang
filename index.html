@@ -4,694 +4,788 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>PERHUBUNGAN @ SPS — Portal Digital</title>
-  
+
+  <!-- Fon: Anton (tajuk) & Archivo (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap">
+
   <!-- SweetAlert2 CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  
+
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER + TAB UTAMA -->
   <header class="main-header">
     <div class="header-content">
-      <h1><i class="fas fa-handshake"></i> PERHUBUNGAN @ SPS</h1>
-      <p class="subtitle">Sistem Permohonan Digital</p>
+      <a class="brand" id="brandHome" href="#" title="Laman Utama">
+        <h1>PERHUBUNGAN @ SPS</h1>
+        <span class="subtitle">JPN Pahang</span>
+      </a>
+
+      <nav class="tab-container" aria-label="Menu utama">
+        <div class="tabs">
+          <button class="tab-btn" data-tab="sekolah">
+            <i class="fas fa-clipboard-list"></i> SEKOLAH
+          </button>
+          <button class="tab-btn" data-tab="pegawai">
+            <i class="fas fa-user-tie"></i> PEGAWAI
+          </button>
+          <button class="tab-btn" data-tab="query">
+            <i class="fas fa-question-circle"></i> QUERY
+          </button>
+          <button class="tab-btn" data-tab="download">
+            <i class="fas fa-download"></i> MUAT TURUN
+          </button>
+          <button class="tab-btn" data-tab="analisis">
+            <i class="fas fa-chart-bar"></i> ANALISIS
+          </button>
+        </div>
+      </nav>
     </div>
   </header>
 
-  <!-- TAB NAVIGATION -->
-  <div class="tab-container">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="sekolah">
-        <i class="fas fa-clipboard-list"></i> PERMOHONAN
-      </button>
-      <button class="tab-btn" data-tab="pegawai">
-        <i class="fas fa-user-tie"></i> PEGAWAI
-      </button>
-      <button class="tab-btn" data-tab="query">
-        <i class="fas fa-question-circle"></i> QUERY
-      </button>
-      <button class="tab-btn" data-tab="download">
-        <i class="fas fa-download"></i> MUAT TURUN
-      </button>
-      <button class="tab-btn" data-tab="analisis">
-        <i class="fas fa-chart-bar"></i> ANALISIS
-      </button>
-    </div>
-  </div>
-
   <!-- MAIN CONTENT CONTAINER -->
-  <div class="main-container">
+  <main class="main-container">
+
+    <!-- ==================== LAMAN UTAMA ==================== -->
+    <div id="tab-utama" class="tab-content active">
+      <section class="home">
+        <div class="home-left">
+          <div class="home-sun"></div>
+          <div class="home-ring"></div>
+          <div class="home-tri"></div>
+          <div class="kicker">Sekolah · Agensi · Kenamaan</div>
+          <h2 class="home-title">MOHON.<br>SEMAK.<br><span>LULUS.</span></h2>
+        </div>
+
+        <div class="home-right">
+          <p class="home-lead">Satu kaunter digital untuk semua permohonan perhubungan ke sekolah di Pahang — kenamaan, agensi luar dan penggunaan premis.</p>
+
+          <div class="home-actions">
+            <button class="btn-primary" data-go="borang">
+              <i class="fas fa-paper-plane"></i> HANTAR PERMOHONAN
+            </button>
+            <button class="btn-primary btn-accent" data-go="semak">
+              <i class="fas fa-search"></i> SEMAK STATUS
+            </button>
+          </div>
+
+          <div class="home-list">
+            <div class="home-item" data-go="borang" data-kategori="Kenamaan">
+              <span class="home-num">01</span>
+              <div class="home-text">
+                <div class="home-item-title">ORANG KENAMAAN / AHLI POLITIK / PENCERAMAH</div>
+                <div class="home-item-desc">Undangan atau lawatan orang kenamaan ke sekolah</div>
+              </div>
+              <i class="fas fa-arrow-right home-arrow"></i>
+            </div>
+            <div class="home-item" data-go="borang" data-kategori="Agensi">
+              <span class="home-num">02</span>
+              <div class="home-text">
+                <div class="home-item-title">AGENSI</div>
+                <div class="home-item-desc">Program pihak luar yang melibatkan satu sekolah</div>
+              </div>
+              <i class="fas fa-arrow-right home-arrow"></i>
+            </div>
+            <div class="home-item" data-go="borang" data-kategori="Premis">
+              <span class="home-num">03</span>
+              <div class="home-text">
+                <div class="home-item-title">PREMIS</div>
+                <div class="home-item-desc">Penggunaan dewan, padang, bilik darjah dan fasiliti sekolah</div>
+              </div>
+              <i class="fas fa-arrow-right home-arrow"></i>
+            </div>
+          </div>
+
+          <div class="home-contact">
+            <span>Bantuan</span>
+            <b>09-5715700</b>
+            <span>Unit Swasta, Sektor Pengurusan Sekolah</span>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- ==================== TAB 1: SEKOLAH ==================== -->
-    <div id="tab-sekolah" class="tab-content active">
-      
+    <div id="tab-sekolah" class="tab-content">
+
+      <div class="band">
+        <div class="band-sun"></div>
+        <div class="band-ring"></div>
+        <div class="band-tri"></div>
+        <div class="band-inner">
+          <div class="kicker">Sekolah</div>
+          <h2 class="band-title">MOHON. SEMAK. LULUS.</h2>
+          <p class="band-sub">Pilih kategori permohonan. Sistem akan paparkan borang yang sesuai.</p>
+        </div>
+      </div>
+
       <!-- SUB-TAB: Borang atau Semak Status -->
       <div class="sub-tabs">
         <button class="sub-tab-btn active" data-subtab="borang">
-          <i class="fas fa-file-alt"></i> Borang Permohonan
+          <i class="fas fa-file-alt"></i> BORANG PERMOHONAN
         </button>
         <button class="sub-tab-btn" data-subtab="semak">
-          <i class="fas fa-search"></i> Semak Status
+          <i class="fas fa-search"></i> SEMAK STATUS
         </button>
       </div>
 
       <!-- SUB-TAB CONTENT: BORANG PERMOHONAN -->
       <div id="subtab-borang" class="subtab-content active">
-        <div class="content-card">
-          <h2><i class="fas fa-file-signature"></i> Borang Permohonan</h2>
-          <p class="note">Pilih kategori permohonan di bawah. Sistem akan paparkan borang yang sesuai.</p>
+        <div class="page-wrap">
+          <div class="form-layout">
 
-          <!-- KATEGORI SELECTOR -->
-          <div class="form-group">
-            <label for="kategori"><i class="fas fa-list"></i> Kategori Permohonan</label>
-            <select id="kategori" class="form-control">
-              <option value="Kenamaan">ORANG KENAMAAN/AHLI POLITIK/PENCERAMAH</option>
-              <option value="Agensi">AGENSI</option>
-              <option value="Premis">PREMIS</option>
-            </select>
-          </div>
-
-          <div class="forms">
-            <!-- ========== BORANG KENAMAAN ========== -->
-            <form id="form-kenamaan" class="form-category active">
-              <h3 style="line-height:1.5; margin-bottom:1.5rem;">
-                <i class="fas fa-award" style="color:#D4AF37;"></i> 
-                <span style="display:block; margin-top:0.5rem; font-size:1.1rem;">
-                  Permohonan Undangan Atau Lawatan Orang Kenamaan Dan Ahli Politik
-                </span>
-                <span style="display:block; font-size:0.85rem; color:#666; font-weight:400; margin-top:0.5rem;">
-                  Ke Institusi Pendidikan Di Bawah Kementerian Pendidikan Malaysia
-                </span>
-              </h3>
-              
-              <div class="form-row">
-                <div class="form-group">
-                  <label> Kod Sekolah *</label>
-                  <input 
-                    id="kodSekolah_k" 
-                    class="form-control" 
-                    list="schoolList_k"
-                    placeholder="Taip nama sekolah untuk cari..." 
-                    autocomplete="off"
-                  />
-                  <datalist id="schoolList_k"></datalist>
-                  <small style="color: #666; font-size: 0.85rem;">
-                    <i class="fas fa-info-circle"></i> Taip nama sekolah, sistem akan paparkan pilihan
-                  </small>
-                </div>
+            <!-- KAD KATEGORI -->
+            <aside class="cat-rail">
+              <div class="cat-rail-label">KATEGORI PERMOHONAN</div>
+              <div class="cat-cards">
+                <button type="button" class="cat-card active" data-kategori="Kenamaan">
+                  <span class="cat-num">01</span>
+                  <span>
+                    <span class="cat-title">ORANG KENAMAAN / AHLI POLITIK / PENCERAMAH</span>
+                    <span class="cat-desc">Undangan atau lawatan ke sekolah</span>
+                  </span>
+                </button>
+                <button type="button" class="cat-card" data-kategori="Agensi">
+                  <span class="cat-num">02</span>
+                  <span>
+                    <span class="cat-title">AGENSI</span>
+                    <span class="cat-desc">Program pihak luar di satu sekolah</span>
+                  </span>
+                </button>
+                <button type="button" class="cat-card" data-kategori="Premis">
+                  <span class="cat-num">03</span>
+                  <span>
+                    <span class="cat-title">PREMIS</span>
+                    <span class="cat-desc">Penggunaan premis &amp; fasiliti sekolah</span>
+                  </span>
+                </button>
+              </div>
+              <div class="cat-steps">
+                <div><span>1</span>Pilih kategori</div>
+                <div><span>2</span>Isi borang</div>
+                <div><span>3</span>Muat naik PDF</div>
+                <div><span>4</span>Hantar &amp; simpan Request ID</div>
               </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Nama Sekolah</label>
-                  <input id="namaSekolah_k" class="form-control" readonly placeholder="(Akan diisi automatik)"/>
-                </div>
+              <!-- Menu kategori asal (disorok, dikawal oleh kad) -->
+              <div class="kategori-hidden">
+                <label for="kategori">Kategori Permohonan</label>
+                <select id="kategori" class="form-control">
+                  <option value="Kenamaan">ORANG KENAMAAN/AHLI POLITIK/PENCERAMAH</option>
+                  <option value="Agensi">AGENSI</option>
+                  <option value="Premis">PREMIS</option>
+                </select>
               </div>
+            </aside>
 
-                <div class="form-row two-col">
-                  <div class="form-group">
-                    <label>PPD</label>
-                    <input id="daerah_k" class="form-control" readonly placeholder="(Akan diisi automatik)"/>
-                  </div>
-                  <div class="form-group">
-                    <label>Peringkat</label>
-                    <input id="peringkat_k" class="form-control" readonly placeholder="(Akan diisi automatik)"/>
-                  </div>
-                </div>
-                  <div class="form-row">
-                  <div class="form-group">
-                    <label>Jenis Kenamaan *</label>
-                    <select id="jenisKenamaan_k" class="form-control">
-                      <option value="">-- Pilih Jenis --</option>
-                      <option value="Perasmi">Perasmi</option>
-                      <option value="Penceramah">Penceramah</option>
-                      <option value="Undangan">Undangan</option>
-                      <option value="Tetamu">Tetamu</option>
-                      <option value="Penyumbang">Penyumbang</option>
-                      <option value="Lawatan">Lawatan</option>
-                      <option value="Lain-lain">Lain-lain</option>
-                    </select>
-                  </div>
-                  </div>
-                  
-                  <!-- Field for Lain-lain -->
-                  <div class="form-row" id="jenisLainLain_k" style="display:none;">
-                    <div class="form-group">
-                      <label>Nyatakan Jenis Kenamaan *</label>
-                      <input id="jenisLainLainText_k" class="form-control" placeholder="Sila nyatakan jenis kenamaan" />
+            <div class="form-main">
+              <div class="content-card">
+                <div class="forms">
+
+                  <!-- ========== BORANG KENAMAAN ========== -->
+                  <form id="form-kenamaan" class="form-category active">
+                    <h3>
+                      <span class="form-title-icon"><i class="fas fa-award"></i></span>
+                      <span>
+                        Permohonan Undangan Atau Lawatan Orang Kenamaan Dan Ahli Politik
+                        <span class="form-title-sub">Ke Institusi Pendidikan Di Bawah Kementerian Pendidikan Malaysia</span>
+                      </span>
+                    </h3>
+
+                    <h4 class="section-title">Maklumat Sekolah</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Kod Sekolah *</label>
+                        <input
+                          id="kodSekolah_k"
+                          class="form-control"
+                          list="schoolList_k"
+                          placeholder="Taip nama sekolah untuk cari..."
+                          autocomplete="off"
+                        />
+                        <datalist id="schoolList_k"></datalist>
+                        <small><i class="fas fa-info-circle"></i> Taip nama sekolah, sistem akan paparkan pilihan</small>
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Sekolah</label>
+                        <input id="namaSekolah_k" class="form-control" readonly placeholder="(Akan diisi automatik)"/>
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>PPD</label>
+                        <input id="daerah_k" class="form-control" readonly placeholder="(Akan diisi automatik)"/>
+                      </div>
+                      <div class="form-group">
+                        <label>Peringkat</label>
+                        <input id="peringkat_k" class="form-control" readonly placeholder="(Akan diisi automatik)"/>
+                      </div>
+                    </div>
+
+                    <h4 class="section-title">Maklumat Program</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Jenis Kenamaan *</label>
+                        <select id="jenisKenamaan_k" class="form-control">
+                          <option value="">-- Pilih Jenis --</option>
+                          <option value="Perasmi">Perasmi</option>
+                          <option value="Penceramah">Penceramah</option>
+                          <option value="Undangan">Undangan</option>
+                          <option value="Tetamu">Tetamu</option>
+                          <option value="Penyumbang">Penyumbang</option>
+                          <option value="Lawatan">Lawatan</option>
+                          <option value="Lain-lain">Lain-lain</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Field for Lain-lain -->
+                    <div class="form-row" id="jenisLainLain_k" style="display:none;">
+                      <div class="form-group">
+                        <label>Nyatakan Jenis Kenamaan *</label>
+                        <input id="jenisLainLainText_k" class="form-control" placeholder="Sila nyatakan jenis kenamaan" />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Poskod *</label>
+                        <input id="poskod_k" class="form-control" placeholder="Poskod" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Jawatan Ketua *</label>
+                        <select id="jawatanKetua_k" class="form-control">
+                          <option value="">-- Pilih --</option>
+                          <option value="PENGETUA">PENGETUA</option>
+                          <option value="GURU BESAR">GURU BESAR</option>
+                          <option value="PPD">PPD</option>
+                          <option value="KETUA JABATAN">KETUA JABATAN</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Tarikh Program *</label>
+                        <input id="tarikhProgram_k" class="form-control" type="date" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Masa Program *</label>
+                        <input id="masaProgram_k" class="form-control" type="time" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Hari Program</label>
+                        <input id="hariProgram_k" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Lokasi *</label>
+                        <input id="lokasi_k" class="form-control" placeholder="Lokasi program" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Program *</label>
+                        <input id="namaProgram_k" class="form-control" placeholder="Nama program" required />
+                      </div>
+                    </div>
+
+                    <!-- Nama & Jawatan (For ALL Jenis) -->
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label id="labelNama_k">Nama *</label>
+                        <input id="namaOrang_k" class="form-control" placeholder="Nama penuh jemputan" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label id="labelJawatan_k">Jawatan *</label>
+                        <input id="jawatanOrang_k" class="form-control" placeholder="Jawatan" required />
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-user"></i> Maklumat Pemohon</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Pemohon *</label>
+                        <input id="namaPenghubung_k" class="form-control" placeholder="Nama pegawai / guru" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Email Pemohon *</label>
+                        <input id="emailPenghubung_k" class="form-control" type="email" placeholder="email@example.com" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Telefon Pemohon *</label>
+                        <input id="telefonPenghubung_k" class="form-control" placeholder="0123456789" required />
+                      </div>
+                    </div>
+                  </form>
+
+                  <!-- ========== BORANG PREMIS ========== -->
+                  <form id="form-premis" class="form-category">
+                    <h3>
+                      <span class="form-title-icon"><i class="fas fa-building"></i></span>
+                      <span>PERMOHONAN PENGGUNAAN PREMIS SEKOLAH</span>
+                    </h3>
+
+                    <h4 class="section-title">Maklumat Sekolah</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Kod Sekolah *</label>
+                        <input
+                          id="kodSekolah_p"
+                          class="form-control"
+                          list="schoolList_p"
+                          placeholder="Taip nama sekolah untuk cari..."
+                          autocomplete="off"
+                        />
+                        <datalist id="schoolList_p"></datalist>
+                        <small><i class="fas fa-info-circle"></i> Taip nama sekolah, sistem akan paparkan pilihan</small>
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Sekolah</label>
+                        <input id="namaSekolah_p" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>PPD</label>
+                        <input id="daerah_p" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                      <div class="form-group">
+                        <label>Peringkat</label>
+                        <input id="peringkat_p" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Jawatan *</label>
+                        <select id="jawatanKetua_p" class="form-control">
+                          <option value="">-- Pilih --</option>
+                          <option value="PENGETUA">PENGETUA</option>
+                          <option value="GURU BESAR">GURU BESAR</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-user"></i> Maklumat Pemohon</h4>
+                    <p class="section-note"><i class="fas fa-info-circle"></i> Maklumat ini akan dicetak dalam surat.</p>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Pemohon *</label>
+                        <input id="namaPemohon_p" class="form-control" placeholder="Nama pemohon" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Alamat Baris 1 *</label>
+                        <input id="alamatBaris1_p" class="form-control" placeholder="No 15 Lorong PSJ Damansara 5" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Alamat Baris 2 *</label>
+                        <input id="alamatBaris2_p" class="form-control" placeholder="PSJ DAMANSARA" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Poskod &amp; Daerah *</label>
+                        <input id="poskod_p" class="form-control" placeholder="27300 Kuantan" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Negeri *</label>
+                        <input id="negeri_p" class="form-control" placeholder="Pahang" required />
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-clipboard-list"></i> Maklumat Permohonan</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Tajuk Surat *</label>
+                        <input id="tajukSurat_p" class="form-control" placeholder="Tajuk surat permohonan" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>No. Rujukan Surat *</label>
+                        <input id="noRujSurat_p" class="form-control" placeholder="No. rujukan" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Tarikh Surat *</label>
+                        <input id="tarikhSurat_p" class="form-control" type="date" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Fasiliti *</label>
+                        <select id="namaFasiliti_p" class="form-control">
+                          <option value="">-- Pilih Fasiliti --</option>
+                          <option value="BILIK DARJAH">BILIK DARJAH</option>
+                          <option value="DEWAN">DEWAN</option>
+                          <option value="GELANGGANG PERMAINAN">GELANGGANG PERMAINAN</option>
+                          <option value="PADANG">PADANG</option>
+                          <option value="ASRAMA">ASRAMA</option>
+                          <option value="KANTIN">KANTIN</option>
+                          <option value="BILIK GERAKAN">BILIK GERAKAN</option>
+                          <option value="LAIN-LAIN">LAIN-LAIN</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Field for Fasiliti Lain-lain -->
+                    <div class="form-row" id="fasilitiLainLain_p" style="display:none;">
+                      <div class="form-group">
+                        <label>Nyatakan Nama Fasiliti *</label>
+                        <input id="fasilitiLainLainText_p" class="form-control" placeholder="Sila nyatakan nama fasiliti" />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Tarikh Program Mula *</label>
+                        <input id="tarikhLaksana_p" class="form-control" type="date" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Tarikh Program Tamat *</label>
+                        <input id="tarikhTamat_p" class="form-control" type="date" required />
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-phone"></i> Pegawai Untuk Dihubungi</h4>
+                    <p class="section-note"><i class="fas fa-info-circle"></i> Untuk urusan semakan sahaja, tidak dicetak dalam surat.</p>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Pegawai *</label>
+                        <input id="namaPenghubung_p" class="form-control" placeholder="Nama untuk dihubungi" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Email Pegawai *</label>
+                        <input id="emailPenghubung_p" class="form-control" type="email" placeholder="email@example.com" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Telefon Pegawai *</label>
+                        <input id="telefonPenghubung_p" class="form-control" placeholder="0123456789" required />
+                      </div>
+                    </div>
+                  </form>
+
+                  <!-- ========== BORANG AGENSI ========== -->
+                  <form id="form-agensi" class="form-category">
+                    <h3>
+                      <span class="form-title-icon"><i class="fas fa-landmark"></i></span>
+                      <span>PERMOHONAN PIHAK LUAR/AGENSI UNTUK MELAKSANAKAN PROGRAM</span>
+                    </h3>
+
+                    <!-- KOTAK PENTING -->
+                    <div class="warnbox">
+                      <div class="warnbox-bang">!</div>
+                      <div>
+                        <h4>PENTING: HAD PERMOHONAN</h4>
+                        <p>Sistem ini hanya untuk permohonan yang melibatkan:</p>
+                        <ul>
+                          <li><strong>1 sekolah sahaja</strong></li>
+                          <li><strong>1 daerah sahaja</strong></li>
+                          <li><strong>1 negeri (Pahang) sahaja</strong></li>
+                        </ul>
+                        <p><strong>Sekiranya permohonan melibatkan lebih daripada satu sekolah, daerah, atau campuran,</strong> sila hantar permohonan secara manual ke:</p>
+                        <div class="warnbox-addr">
+                          <i class="fas fa-envelope"></i> Unit Swasta · Sektor Pengurusan Sekolah, JPN Pahang
+                        </div>
+                      </div>
+                    </div>
+
+                    <h4 class="section-title">Maklumat Sekolah</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>
+                          Sekolah / PPD / Negeri *
+                          <i class="fas fa-info-circle" style="cursor:pointer;" title="Senarai kod PPD &amp; Negeri" onclick="openPpdInfoModal()"></i>
+                        </label>
+                        <input
+                          id="kodSekolah_a"
+                          class="form-control"
+                          list="schoolList_a"
+                          placeholder="Taip nama sekolah untuk cari..."
+                          autocomplete="off"
+                        />
+                        <datalist id="schoolList_a"></datalist>
+                        <small><i class="fas fa-info-circle"></i> Taip nama sekolah, sistem akan paparkan pilihan</small>
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Sekolah / Daerah / Negeri</label>
+                        <input id="namaSekolah_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>PPD</label>
+                        <input id="daerah_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                      <div class="form-group">
+                        <label>Peringkat</label>
+                        <input id="peringkat_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-building"></i> Maklumat Agensi/Jabatan</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Jabatan/Agensi *</label>
+                        <input id="namaJabatanAgensi_a" class="form-control" placeholder="Contoh: Jabatan Kerajaan / Agensi Luar / NGO" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Alamat Jabatan/Agensi Baris 1 *</label>
+                        <input id="alamatBaris1_a" class="form-control" placeholder="Contoh: Tingkat 3, Bangunan PKPNP" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Alamat Jabatan/Agensi Baris 2 *</label>
+                        <input id="alamatBaris2_a" class="form-control" placeholder="Contoh: Jalan Gambut" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Poskod &amp; Daerah *</label>
+                        <input id="poskod_a" class="form-control" placeholder="25000 Kuantan" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Negeri *</label>
+                        <input id="daerahAgensi_a" class="form-control" placeholder="Pahang" required />
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-clipboard-list"></i> Maklumat Program/Lawatan</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Tajuk Surat *</label>
+                        <input id="tajukSurat_a" class="form-control" placeholder="Contoh: PERMOHONAN MENGADAKAN PROGRAM PEMANTAUAN KUALITI PENDIDIKAN" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Program/Lawatan *</label>
+                        <input id="namaProgram_a" class="form-control" placeholder="Contoh: Program Pemantauan Kualiti Pendidikan" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Tarikh Program Mula *</label>
+                        <input id="tarikhProgramMula_a" class="form-control" type="date" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Hari Program Mula</label>
+                        <input id="hariProgramMula_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Tarikh Program Tamat *</label>
+                        <input id="tarikhProgramTamat_a" class="form-control" type="date" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Hari Program Tamat</label>
+                        <input id="hariProgramTamat_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-file-alt"></i> Rujukan Surat Permohonan</h4>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>No. Rujukan Surat Pemohon *</label>
+                        <input id="noRujSuratPemohon_a" class="form-control" placeholder="Contoh: JPN.PHG(S)1000/12/2/Jld.5" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Tarikh Surat Pemohon *</label>
+                        <input id="tarikhSuratPemohon_a" class="form-control" type="date" required />
+                      </div>
+                    </div>
+
+                    <h4 class="section-title"><i class="fas fa-user"></i> Maklumat Pemohon</h4>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Nama Pemohon *</label>
+                        <input id="namaPemohon_a" class="form-control" placeholder="Nama pegawai agensi" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label>Jawatan Pemohon *</label>
+                        <input id="jawatanPemohon_a" class="form-control" placeholder="Contoh: Pegawai Penyelaras Program" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                      <div class="form-group">
+                        <label>Email Pemohon *</label>
+                        <input id="emailPemohon_a" class="form-control" type="email" placeholder="email@example.com" required />
+                      </div>
+                      <div class="form-group">
+                        <label>Telefon Pemohon *</label>
+                        <input id="telefonPemohon_a" class="form-control" placeholder="0123456789" required />
+                      </div>
+                    </div>
+                  </form>
+
+                  <!-- ========== BAHAGIAN UPLOAD FAIL ========== -->
+                  <h3 class="upload-title"><i class="fas fa-paperclip"></i> MUAT NAIK DOKUMEN</h3>
+                  <p class="note">Anda perlu muat naik dokumen berkenaan.</p>
+                  <p class="note warning">MAKS 5MB BAGI SETIAP PDF</p>
+
+                  <!-- KENAMAAN FILES -->
+                  <div id="files-kenamaan" class="upload-files-section">
+                    <div class="file-upload-section">
+                      <label>1. Surat Permohonan (PDF) *</label>
+                      <input type="file" id="fileSurat" accept=".pdf" class="file-input" />
+                      <div id="previewSurat" class="file-preview"></div>
+                    </div>
+
+                    <div class="file-upload-section">
+                      <label>2. Borang Permohonan (PDF) *</label>
+                      <input type="file" id="fileBorang" accept=".pdf" class="file-input" />
+                      <div id="previewBorang" class="file-preview"></div>
+                    </div>
+
+                    <div class="file-upload-section">
+                      <label>3. Kertas Cadangan (PDF)</label>
+                      <input type="file" id="fileCadangan" accept=".pdf" class="file-input" />
+                      <div id="previewCadangan" class="file-preview"></div>
                     </div>
                   </div>
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>Poskod *</label>
-                  <input id="poskod_k" class="form-control" placeholder="Poskod" required />
-                </div>
-                <div class="form-group">
-                  <label>Jawatan Ketua *</label>
-                  <select id="jawatanKetua_k" class="form-control">
-                    <option value="">-- Pilih --</option>
-                    <option value="PENGETUA">PENGETUA</option>
-                    <option value="GURU BESAR">GURU BESAR</option>
-                    <option value="PPD">PPD</option>
-                    <option value="KETUA JABATAN">KETUA JABATAN</option>
-                  </select>
-                </div>
-              </div>
 
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>Tarikh Program *</label>
-                  <input id="tarikhProgram_k" class="form-control" type="date" required />
-                </div>
-                <div class="form-group">
-                  <label>Masa Program *</label>
-                  <input id="masaProgram_k" class="form-control" type="time" required />
-                </div>
-              </div>
+                  <!-- AGENSI FILES -->
+                  <div id="files-agensi" class="upload-files-section" style="display:none;">
+                    <div class="file-upload-section">
+                      <label>1. Surat Permohonan (PDF) *</label>
+                      <input type="file" id="fileSuratAgensi" accept=".pdf" class="file-input" />
+                      <div id="previewSuratAgensi" class="file-preview"></div>
+                    </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Hari Program</label>
-                  <input id="hariProgram_k" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-                </div>
-              </div>
+                    <div class="file-upload-section">
+                      <label>2. Kertas Cadangan (PDF)</label>
+                      <input type="file" id="fileCadanganAgensi" accept=".pdf" class="file-input" />
+                      <div id="previewCadanganAgensi" class="file-preview"></div>
+                    </div>
+                  </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Lokasi *</label>
-                  <input id="lokasi_k" class="form-control" placeholder="Lokasi program" required />
-                </div>
-              </div>
+                  <!-- PREMIS FILES -->
+                  <div id="files-premis" class="upload-files-section" style="display:none;">
+                    <div class="file-upload-section">
+                      <label>1. Surat Permohonan (PDF) *</label>
+                      <input type="file" id="fileSuratPremis" accept=".pdf" class="file-input" />
+                      <div id="previewSuratPremis" class="file-preview"></div>
+                    </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Nama Program *</label>
-                  <input id="namaProgram_k" class="form-control" placeholder="Nama program" required />
-                </div>
-              </div>
+                    <div class="file-upload-section">
+                      <label>2. Kertas Cadangan (PDF)</label>
+                      <input type="file" id="fileCadanganPremis" accept=".pdf" class="file-input" />
+                      <div id="previewCadanganPremis" class="file-preview"></div>
+                    </div>
+                  </div>
 
-             <!-- Nama & Jawatan (For ALL Jenis) -->
-            <div class="form-row">
-              <div class="form-group">
-                <label id="labelNama_k">Nama *</label>
-                <input id="namaOrang_k" class="form-control" placeholder="Nama penuh jemputan" required />
-              </div>
-            </div>
-            
-            <div class="form-row">
-              <div class="form-group">
-                <label id="labelJawatan_k">Jawatan *</label>
-                <input id="jawatanOrang_k" class="form-control" placeholder="Jawatan"  required />
-              </div>
-            </div>
-
-              <div class="divider"></div>
-              <h4><i class="fas fa-user"></i> Maklumat Pemohon</h4>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Nama Pemohon *</label>
-                  <input id="namaPenghubung_k" class="form-control" placeholder="Nama pegawai / guru"  required />
-                </div>
-              </div>
-
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>Email Pemohon *</label>
-                  <input id="emailPenghubung_k" class="form-control" type="email" placeholder="email@example.com"  required />
-                </div>
-                <div class="form-group">
-                  <label>Telefon Pemohon *</label>
-                  <input id="telefonPenghubung_k" class="form-control" placeholder="0123456789"  required />
-                </div>
-              </div>
-            </form>
-
-            <!-- ========== BORANG PREMIS ========== -->
-            <form id="form-premis" class="form-category">
-              <h3 style="line-height:1.5; margin-bottom:1.5rem;">
-                <i class="fas fa-building" style="color:#D4AF37;"></i> 
-                <span style="display:block; margin-top:0.5rem; font-size:1rem; text-transform:uppercase;">
-                  Permohonan Penggunaan Premis Sekolah
-                </span>
-              </h3>
-              
-              
-              <!-- Section 1: Maklumat Sekolah -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Kod Sekolah *</label>
-                  <input 
-                    id="kodSekolah_p" 
-                    class="form-control" 
-                    list="schoolList_p"
-                    placeholder="Taip nama sekolah untuk cari..." 
-                    autocomplete="off"
-                  />
-                  <datalist id="schoolList_p"></datalist>
-                  <small style="color: #666; font-size: 0.85rem;">
-                    <i class="fas fa-info-circle"></i> Taip nama sekolah, sistem akan paparkan pilihan
-                  </small>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Nama Sekolah</label>
-                  <input id="namaSekolah_p" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-                </div>
-              </div>
-
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>PPD</label>
-                  <input id="daerah_p" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-              </div>
-                <div class="form-group">
-                  <label>Peringkat</label>
-                  <input id="peringkat_p" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-                </div>
-              </div>
-            
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Jawatan*</label>
-                  <select id="jawatanKetua_p" class="form-control">
-                    <option value="">-- Pilih --</option>
-                    <option value="PENGETUA">PENGETUA</option>
-                    <option value="GURU BESAR">GURU BESAR</option>
-                  </select>
-                </div>
-              </div>
-            
-              <div class="divider"></div>
-              <h4><i class="fas fa-user"></i> Maklumat Pemohon</h4>
-            
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Nama Pemohon *</label>
-                  <input id="namaPemohon_p" class="form-control" placeholder="Nama pemohon"  required />
-                </div>
-              </div>
-            
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Alamat Baris 1 *</label>
-                  <input id="alamatBaris1_p" class="form-control" placeholder="No 15 Lorong PSJ Damansara 5" required />
-                </div>
-              </div>
-            
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Alamat Baris 2 *</label>
-                  <input id="alamatBaris2_p" class="form-control" placeholder="PSJ DAMANSARA" required />
-                </div>
-              </div>
-            
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>Poskod &amp; Daerah *</label>
-                  <input id="poskod_p" class="form-control" placeholder="27300 Kuantan" required />
-                </div>
-                <div class="form-group">
-                  <label>Negeri *</label>
-                  <input id="negeri_p" class="form-control" placeholder="Pahang" required />
-                </div>
-              </div>
-            
-              <div class="divider"></div>
-              <h4><i class="fas fa-clipboard-list"></i> Maklumat Permohonan</h4>
-            
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Tajuk Surat *</label>
-                  <input id="tajukSurat_p" class="form-control" placeholder="Tajuk surat permohonan"  required />
-                </div>
-              </div>
-            
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>No. Rujukan Surat *</label>
-                  <input id="noRujSurat_p" class="form-control" placeholder="No. rujukan" required />
-                </div>
-                <div class="form-group">
-                  <label>Tarikh Surat *</label>
-                  <input id="tarikhSurat_p" class="form-control" type="date" required />
-                </div>
-              </div>
-            
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Nama Fasiliti *</label>
-                  <select id="namaFasiliti_p" class="form-control">
-                    <option value="">-- Pilih Fasiliti --</option>
-                    <option value="BILIK DARJAH">BILIK DARJAH</option>
-                    <option value="DEWAN">DEWAN</option>
-                    <option value="GELANGGANG PERMAINAN">GELANGGANG PERMAINAN</option>
-                    <option value="PADANG">PADANG</option>
-                    <option value="ASRAMA">ASRAMA</option>
-                    <option value="KANTIN">KANTIN</option>
-                    <option value="BILIK GERAKAN">BILIK GERAKAN</option>
-                    <option value="LAIN-LAIN">LAIN-LAIN</option>
-                  </select>
-                </div>
-              </div>
-              
-              <!-- Field for Fasiliti Lain-lain -->
-              <div class="form-row" id="fasilitiLainLain_p" style="display:none;">
-                <div class="form-group">
-                  <label>Nyatakan Nama Fasiliti *</label>
-                  <input id="fasilitiLainLainText_p" class="form-control" placeholder="Sila nyatakan nama fasiliti" />
-                </div>
-              </div>
-            
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>Tarikh Program Mula *</label>
-                  <input id="tarikhLaksana_p" class="form-control" type="date" required />
-                </div>
-                <div class="form-group">
-                  <label>Tarikh Program Tamat *</label>
-                  <input id="tarikhTamat_p" class="form-control" type="date" required />
-                </div>
-              </div>
-            
-              <div class="divider"></div>
-              <h4><i class="fas fa-phone"></i> Maklumat Pemohon</h4>
-            
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Nama Pemohon *</label>
-                  <input id="namaPenghubung_p" class="form-control" placeholder="Nama untuk dihubungi" required />
-                </div>
-              </div>
-            
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <label>Email Pemohon *</label>
-                  <input id="emailPenghubung_p" class="form-control" type="email" placeholder="email@example.com" required />
-                </div>
-                <div class="form-group">
-                  <label>Telefon Pemohon *</label>
-                  <input id="telefonPenghubung_p" class="form-control" placeholder="0123456789" required />
-                </div>
-              </div>
-            </form>
-
-            <!-- ========== BORANG AGENSI ========== -->
-            <form id="form-agensi" class="form-category">
-            <h3 style="line-height:1.5; margin-bottom:1.5rem;">
-              <i class="fas fa-landmark" style="color:#D4AF37;"></i> 
-              <span style="display:block; margin-top:0.5rem; font-size:1rem; text-transform:uppercase;">
-                Permohonan Pihak Luar/Agensi Untuk Melaksanakan Program
-              </span>
-            </h3>
-              <!-- DISCLAIMER BOX -->
-            <div style="background: #FEF3C7; border-left: 4px solid #F59E0B; padding: 1.25rem; border-radius: 6px; margin-bottom: 1.5rem;">
-              <div style="display: flex; gap: 1rem;">
-                <div style="flex-shrink: 0;">
-                  <i class="fas fa-exclamation-triangle" style="color: #F59E0B; font-size: 1.5rem;"></i>
-                </div>
-                <div>
-                  <h4 style="margin: 0 0 0.5rem 0; color: #92400E; font-size: 1rem;">
-                    <strong>PENTING: Had Permohonan</strong>
-                  </h4>
-                  <p style="margin: 0; color: #78350F; font-size: 0.9rem; line-height: 1.6;">
-                    Sistem ini hanya untuk permohonan yang melibatkan:
-                  </p>
-                  <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem; color: #78350F; font-size: 0.9rem;">
-                    <li><strong>1 sekolah sahaja</strong></li>
-                    <li><strong>1 daerah sahaja</strong></li>
-                    <li><strong>1 negeri (Pahang) sahaja</strong></li>
-                  </ul>
-                  <p style="margin: 0.75rem 0 0 0; color: #92400E; font-size: 0.9rem;">
-                    <strong>Sekiranya permohonan melibatkan lebih daripada satu sekolah, daerah, atau campuran,</strong> 
-                    sila hantar permohonan secara manual ke:
-                  </p>
-                  <div style="background: #FFFBEB; padding: 0.75rem; border-radius: 4px; margin-top: 0.5rem;">
-                    <p style="margin: 0; color: #78350F; font-size: 0.85rem; font-weight: 600;">
-                      <i class="fas fa-envelope"></i> Unit Swasta<br>
-                      <i class="fas fa-building"></i> Sektor Pengurusan Sekolah, JPN Pahang
-                    </p>
+                  <!-- ========== SUBMIT BUTTON ========== -->
+                  <div class="submit-bar">
+                    <small>Selepas dihantar, <strong>Request ID</strong> akan dipaparkan dan e-mel pengesahan dihantar ke e-mel pemohon.</small>
+                    <button id="btnSubmit" class="btn-primary">
+                      <i class="fas fa-paper-plane"></i> HANTAR PERMOHONAN
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
-            <!-- Maklumat Sekolah -->
-           <div class="form-row">
-          <div class="form-group">
-            <label style="display:flex; align-items:center; gap:6px;">
-              Sekolah / PPD / Negeri *
-              <i class="fas fa-info-circle"
-                 style="color:#D4AF37; cursor:pointer;"
-                 onclick="openPpdInfoModal()"></i>
-            </label>
-            <input 
-              id="kodSekolah_a" 
-              class="form-control" 
-              list="schoolList_a"
-              placeholder="Taip nama sekolah untuk cari..." 
-              autocomplete="off"
-            />
-            <datalist id="schoolList_a"></datalist>
-            <small style="color: #666; font-size: 0.85rem;">
-              <i class="fas fa-info-circle"></i> Taip nama sekolah, sistem akan paparkan pilihan
-            </small>
-          </div>
-        </div>
-  <div class="form-row">
-    <div class="form-group">
-      <label>Nama Sekolah /Daerah /Negeri</label>
-      <input id="namaSekolah_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-    </div>
-  </div>
 
-  <div class="form-row two-col">
-    <div class="form-group">
-      <label>PPD</label>
-      <input id="daerah_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-    </div>
-    <div class="form-group">
-      <label>Peringkat</label>
-      <input id="peringkat_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-    </div>
-  </div>
-
-  <div class="divider"></div>
-  <h4><i class="fas fa-building"></i> Maklumat Agensi/Jabatan</h4>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Nama Jabatan/Agensi *</label>
-      <input id="namaJabatanAgensi_a" class="form-control" placeholder="Contoh: Jabatan Kerajaan / Agensi Luar / NGO" required />
-    </div>
-  </div>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Alamat Jabatan/Agensi Baris 1 *</label>
-      <input id="alamatBaris1_a" class="form-control" placeholder="Contoh: Tingkat 3, Bangunan PKPNP" required />
-    </div>
-  </div>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Alamat Jabatan/Agensi Baris 2 *</label>
-      <input id="alamatBaris2_a" class="form-control" placeholder="Contoh: Jalan Gambut" required />
-    </div>
-  </div>
-
-  <div class="form-row two-col">
-    <div class="form-group">
-      <label>Poskod &amp; Daerah *</label>
-      <input id="poskod_a" class="form-control" placeholder="25000 Kuantan" required />
-    </div>
-    <div class="form-group">
-      <label>Negeri *</label>
-      <input id="daerahAgensi_a" class="form-control" placeholder="Pahang" required />
-    </div>
-  </div>
-
-  <div class="divider"></div>
-  <h4><i class="fas fa-clipboard-list"></i> Maklumat Program/Lawatan</h4>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Tajuk Surat *</label>
-      <input id="tajukSurat_a" class="form-control" placeholder="Contoh: PERMOHONAN MENGADAKAN PROGRAM PEMANTAUAN KUALITI PENDIDIKAN" required />
-    </div>
-  </div>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Nama Program/Lawatan *</label>
-      <input id="namaProgram_a" class="form-control" placeholder="Contoh: Program Pemantauan Kualiti Pendidikan" required />
-    </div>
-  </div>
-
-  <div class="form-row two-col">
-    <div class="form-group">
-      <label>Tarikh Program Mula *</label>
-      <input id="tarikhProgramMula_a" class="form-control" type="date" required />
-    </div>
-    <div class="form-group">
-      <label>Hari Program Mula</label>
-      <input id="hariProgramMula_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-    </div>
-  </div>
-
-  <div class="form-row two-col">
-    <div class="form-group">
-      <label>Tarikh Program Tamat *</label>
-      <input id="tarikhProgramTamat_a" class="form-control" type="date" required />
-    </div>
-    <div class="form-group">
-      <label>Hari Program Tamat</label>
-      <input id="hariProgramTamat_a" class="form-control" readonly placeholder="(Akan diisi automatik)" />
-    </div>
-  </div>
-              
-            <!-- Rujukan Surat (NEW) -->
-      <div class="divider"></div>
-        <h4><i class="fas fa-file-alt"></i> Rujukan Surat Permohonan</h4>
-
-      <div class="form-row two-col">
-    <div class="form-group">
-        <label>No. Rujukan Surat Pemohon *</label>
-        <input id="noRujSuratPemohon_a" class="form-control" placeholder="Contoh: JPN.PHG(S)1000/12/2/Jld.5" required />
-        </div>
-      <div class="form-group">
-      <label>Tarikh Surat Pemohon *</label>
-      <input id="tarikhSuratPemohon_a" class="form-control" type="date" required />
-      </div>
-    </div>
-  <div class="divider"></div>
-  <h4><i class="fas fa-user"></i> Maklumat Pemohon</h4>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Nama Pemohon *</label>
-      <input id="namaPemohon_a" class="form-control" placeholder="Nama pegawai agensi" required />
-    </div>
-  </div>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Jawatan Pemohon *</label>
-      <input id="jawatanPemohon_a" class="form-control" placeholder="Contoh: Pegawai Penyelaras Program" required />
-    </div>
-  </div>
-
-  <div class="form-row two-col">
-    <div class="form-group">
-      <label>Email Pemohon *</label>
-      <input id="emailPemohon_a" class="form-control" type="email" placeholder="email@example.com" required />
-    </div>
-    <div class="form-group">
-      <label>Telefon Pemohon *</label>
-      <input id="telefonPemohon_a" class="form-control" placeholder="0123456789" required />
-    </div>
-  </div>
-</form>
-
-            <!-- ========== BAHAGIAN UPLOAD FAIL ========== -->
-            <div class="divider"></div>
-            <h3 style="color:#D4AF37; margin-top:30px;"><i class="fas fa-paperclip"></i> Muat Naik Dokumen </h3>
-            <p class="note">Anda perlu muat naik dokumen berkenaan.</p>
-            <p class="note warning">⚠️ Saiz PDF maksimum 5MB bagi setiap dokumen.</p>
-
-            <!-- KENAMAAN FILES -->
-            <div id="files-kenamaan" class="upload-files-section">
-              <div class="file-upload-section">
-                <label>1. Surat Permohonan (PDF) *</label>
-                <input type="file" id="fileSurat" accept=".pdf" class="file-input" />
-                <div id="previewSurat" class="file-preview"></div>
-              </div>
-
-              <div class="file-upload-section">
-                <label>2. Borang Permohonan (PDF) *</label>
-                <input type="file" id="fileBorang" accept=".pdf" class="file-input" />
-                <div id="previewBorang" class="file-preview"></div>
-              </div>
-
-              <div class="file-upload-section">
-                <label>3. Kertas Cadangan (PDF)</label>
-                <input type="file" id="fileCadangan" accept=".pdf" class="file-input" />
-                <div id="previewCadangan" class="file-preview"></div>
-              </div>
-            </div>
-
-            <!-- AGENSI FILES -->
-            <div id="files-agensi" class="upload-files-section" style="display:none;">
-              <div class="file-upload-section">
-                <label>1. Surat Permohonan (PDF) *</label>
-                <input type="file" id="fileSuratAgensi" accept=".pdf" class="file-input" />
-                <div id="previewSuratAgensi" class="file-preview"></div>
-              </div>
-
-              <div class="file-upload-section">
-                <label>2. Kertas Cadangan (PDF)</label>
-                <input type="file" id="fileCadanganAgensi" accept=".pdf" class="file-input" />
-                <div id="previewCadanganAgensi" class="file-preview"></div>
-              </div>
-            </div>
-
-            <!-- PREMIS FILES -->
-            <div id="files-premis" class="upload-files-section" style="display:none;">
-              <div class="file-upload-section">
-                <label>1. Surat Permohonan (PDF) *</label>
-                <input type="file" id="fileSuratPremis" accept=".pdf" class="file-input" />
-                <div id="previewSuratPremis" class="file-preview"></div>
-              </div>
-
-              <div class="file-upload-section">
-                <label>2. Kertas Cadangan (PDF)</label>
-                <input type="file" id="fileCadanganPremis" accept=".pdf" class="file-input" />
-                <div id="previewCadanganPremis" class="file-preview"></div>
-              </div>
-            </div>
-
-            <!-- ========== SUBMIT BUTTON ========== -->
-            <button id="btnSubmit" class="btn-primary">
-              <i class="fas fa-paper-plane"></i> Hantar Permohonan
-            </button>
           </div>
         </div>
       </div>
 
       <!-- SUB-TAB CONTENT: SEMAK STATUS -->
       <div id="subtab-semak" class="subtab-content">
-        <div class="content-card">
-          <h2><i class="fas fa-search"></i> Semak Status Permohonan</h2>
-         <p class="note">
-            <i class="fas fa-info-circle"></i> 
-            Masukkan <strong>Kod Sekolah</strong> untuk lihat semua permohonan, atau <strong>Request ID</strong> untuk lihat permohonan tertentu.
-          </p>
-
-          <div class="semak-form">
-            <div class="form-group">
-              <label title="Masukkan Kod Sekolah untuk lihat semua permohonan, atau Request ID untuk satu permohonan">
-                <i class="fas fa-question-circle"></i> Kod Sekolah / Request ID
-              </label>
-              <input 
-                  id="semakKodSekolah" 
-                  class="form-control" 
+        <div class="page-wrap">
+          <div class="content-card">
+            <div class="semak-form">
+              <div class="form-group">
+                <label title="Masukkan Kod Sekolah untuk lihat semua permohonan, atau Request ID untuk satu permohonan">
+                  Kod Sekolah / Request ID <i class="fas fa-question-circle"></i>
+                </label>
+                <input
+                  id="semakKodSekolah"
+                  class="form-control"
                   placeholder="Kod Sekolah (CBA0001) atau Request ID (ABC12345)"
                   style="text-transform:uppercase;"
                 />
-            </div>
+              </div>
 
-            <button id="btnSemakStatus" class="btn-primary">
-              <i class="fas fa-search"></i> Cari Permohonan
-            </button>
+              <button id="btnSemakStatus" class="btn-primary">
+                <i class="fas fa-search"></i> CARI PERMOHONAN
+              </button>
+            </div>
           </div>
+          <p class="note mt-2">
+            <i class="fas fa-info-circle"></i>
+            Masukkan <strong>Kod Sekolah</strong> untuk lihat semua permohonan, atau <strong>Request ID</strong> untuk lihat permohonan tertentu.
+          </p>
 
           <!-- RESULT CONTAINER -->
           <div id="semakResult" class="semak-result"></div>
@@ -702,39 +796,50 @@
 
     <!-- ==================== TAB 2: PEGAWAI ==================== -->
     <div id="tab-pegawai" class="tab-content">
-      
+
       <!-- LOGIN SCREEN -->
       <div id="pegawai-login" class="login-container">
-        <div class="login-card">
-          <h2><i class="fas fa-lock"></i> Portal Pegawai</h2>
-          <p class="note">Sila masukkan kata laluan untuk akses.</p>
+        <div class="login-left">
+          <div class="login-sun"></div>
+          <div class="login-ring"></div>
+          <div class="kicker">Pegawai sahaja</div>
+          <h2>PINTU<br>PEGAWAI.</h2>
+          <p>Pegawai Semak, Timbalan Pengarah dan PPD — satu pintu, kata laluan masing-masing.</p>
+        </div>
 
-          <div class="form-group">
-            <label><i class="fas fa-key"></i> Kata Laluan</label>
-            <input id="pegawaiPassword" type="password" class="form-control" placeholder="Masukkan kata laluan" />
+        <div class="login-right">
+          <div class="login-card">
+            <h2><i class="fas fa-lock"></i> PORTAL PEGAWAI</h2>
+            <p class="note">Sila masukkan kata laluan untuk akses.</p>
+
+            <div class="form-group">
+              <label><i class="fas fa-key"></i> Kata Laluan</label>
+              <input id="pegawaiPassword" type="password" class="form-control" placeholder="Masukkan kata laluan" />
+            </div>
+
+            <button id="btnPegawaiLogin" class="btn-primary">
+              <i class="fas fa-sign-in-alt"></i> LOG MASUK
+            </button>
           </div>
-
-          <button id="btnPegawaiLogin" class="btn-primary">
-            <i class="fas fa-sign-in-alt"></i> Log Masuk
-          </button>
         </div>
       </div>
 
       <!-- DASHBOARD (Hidden until login) -->
       <div id="pegawai-dashboard" class="dashboard-container" style="display:none;">
         <div class="dashboard-header">
-          <h2><i class="fas fa-tachometer-alt"></i> Dashboard Pegawai</h2>
+          <div>
+            <div class="dash-role">Pegawai</div>
+            <h2>DASHBOARD PEGAWAI</h2>
+          </div>
           <button id="btnPegawaiLogout" class="btn-secondary">
-            <i class="fas fa-sign-out-alt"></i> Log Keluar
+            <i class="fas fa-sign-out-alt"></i> LOG KELUAR
           </button>
         </div>
 
         <!-- FILTER & REFRESH -->
-        <div class="filter-bar" style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
-          <div style="flex: 1;">
-            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
-              <i class="fas fa-filter"></i> Kategori
-            </label>
+        <div class="filter-bar">
+          <div>
+            <label><i class="fas fa-filter"></i> Kategori</label>
             <select id="filterKategori" class="form-control">
               <option value="Semua">Semua Kategori</option>
               <option value="Kenamaan">Kenamaan</option>
@@ -742,11 +847,9 @@
               <option value="Premis">Premis</option>
             </select>
           </div>
-          
-          <div style="flex: 1;">
-            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
-              <i class="fas fa-map-marker-alt"></i> Daerah
-            </label>
+
+          <div>
+            <label><i class="fas fa-map-marker-alt"></i> Daerah</label>
             <select id="filterDaerah" class="form-control">
               <option value="Semua">Semua Daerah</option>
               <option value="BENTONG">Bentong</option>
@@ -762,10 +865,10 @@
               <option value="TEMERLOH">Temerloh</option>
             </select>
           </div>
-          
-          <div style="flex: 0 0 auto; align-self: flex-end;">
+
+          <div>
             <button id="btnRefreshDashboard" class="btn-secondary">
-              <i class="fas fa-sync-alt"></i> Refresh
+              <i class="fas fa-sync-alt"></i> REFRESH
             </button>
           </div>
         </div>
@@ -773,41 +876,43 @@
         <!-- PEGAWAI SEMAK: 3 TABLES -->
         <div id="pegawai-multi" style="display:none;">
           <div class="section-header">
-            <h3><i class="fas fa-inbox"></i> Permohonan Baru</h3>
+            <h3><i class="fas fa-inbox"></i> PERMOHONAN BARU</h3>
           </div>
           <div id="tbl-baru" class="table-container"></div>
 
-          <div class="section-header" style="margin-top:2rem;">
-            <h3><i class="fas fa-question-circle"></i> Query</h3>
+          <div class="section-header">
+            <h3><i class="fas fa-question-circle"></i> QUERY</h3>
           </div>
           <div id="tbl-query" class="table-container"></div>
 
-          <div class="section-header" style="margin-top:2rem;">
-            <h3><i class="fas fa-check-circle"></i> Disahkan</h3>
+          <div class="section-header">
+            <h3><i class="fas fa-check-circle"></i> DISAHKAN</h3>
           </div>
           <div id="tbl-disahkan" class="table-container"></div>
         </div>
 
         <!-- TIMBALAN PENGARAH: 1 TABLE -->
-        <div id="pegawai-single" style="display:none;" class="table-container">
+        <div id="pegawai-single" class="table-container" style="display:none;">
           <!-- Table will be populated by JavaScript -->
         </div>
       </div>
-<!-- PPD DASHBOARD (Hidden until PPD login) -->
+
+      <!-- PPD DASHBOARD (Hidden until PPD login) -->
       <div id="ppd-dashboard" class="dashboard-container" style="display:none;">
         <div class="dashboard-header">
-          <h2 id="ppd-dashboard-title"><i class="fas fa-map-marker-alt"></i> Dashboard PPD</h2>
+          <div>
+            <div class="dash-role">Pejabat Pendidikan Daerah</div>
+            <h2 id="ppd-dashboard-title">DASHBOARD PPD</h2>
+          </div>
           <button id="btnPpdLogout" class="btn-secondary">
-            <i class="fas fa-sign-out-alt"></i> Log Keluar
+            <i class="fas fa-sign-out-alt"></i> LOG KELUAR
           </button>
         </div>
 
         <!-- PPD Filter Bar -->
-        <div class="filter-bar" style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
-          <div style="flex: 1;">
-            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
-              <i class="fas fa-filter"></i> Kategori
-            </label>
+        <div class="filter-bar">
+          <div>
+            <label><i class="fas fa-filter"></i> Kategori</label>
             <select id="ppdFilterKategori" class="form-control">
               <option value="Semua">Semua Kategori</option>
               <option value="Kenamaan">Kenamaan</option>
@@ -815,11 +920,9 @@
               <option value="Premis">Premis</option>
             </select>
           </div>
-          
-          <div style="flex: 1;">
-            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
-              <i class="fas fa-tasks"></i> Status
-            </label>
+
+          <div>
+            <label><i class="fas fa-tasks"></i> Status</label>
             <select id="ppdFilterStatus" class="form-control">
               <option value="Semua">Semua Status</option>
               <option value="Baru">Baru</option>
@@ -829,288 +932,321 @@
               <option value="Tolak">Ditolak</option>
             </select>
           </div>
-          
-          <div style="flex: 0 0 auto; align-self: flex-end;">
+
+          <div>
             <button id="btnPpdRefresh" class="btn-secondary">
-              <i class="fas fa-sync-alt"></i> Refresh
+              <i class="fas fa-sync-alt"></i> REFRESH
             </button>
           </div>
         </div>
 
         <!-- PPD Statistics Cards -->
-        <div id="ppd-stats-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        <div id="ppd-stats-cards" class="stat-grid">
           <!-- Will be populated by JavaScript -->
         </div>
 
         <!-- PPD Category Breakdown -->
-        <div style="margin-bottom: 2rem;">
-          <h3 style="color: #D4AF37; margin-bottom: 1rem;">
-            <i class="fas fa-layer-group"></i> Permohonan Mengikut Kategori
-          </h3>
+        <div class="panel mt-3">
+          <h3><i class="fas fa-layer-group"></i> PERMOHONAN MENGIKUT KATEGORI</h3>
           <div id="ppd-category-breakdown"></div>
         </div>
 
         <!-- PPD Applications Table -->
-        <div>
-          <h3 style="color: #D4AF37; margin-bottom: 1rem;">
-            <i class="fas fa-list"></i> Senarai Permohonan Terkini
-          </h3>
-          <div id="ppd-applications-table"></div>
+        <div class="section-header">
+          <h3><i class="fas fa-list"></i> SENARAI PERMOHONAN TERKINI</h3>
         </div>
+        <div id="ppd-applications-table" class="table-container"></div>
       </div>
     </div>
 
     <!-- ==================== TAB 3: QUERY ==================== -->
     <div id="tab-query" class="tab-content">
-  <div class="content-card">
-    <h2><i class="fas fa-question-circle"></i> Query Permohonan</h2>
-    <p class="note">Senarai permohonan yang memerlukan pembetulan.</p>
-
-    <div class="semak-form">
-      <div class="form-group">
-        <label
-            title="Masukkan Kod Sekolah ATAU Request ID (contoh: CBA0001 atau TCFX840)">
-            <i class="fas fa-question-circle"></i> Kod Sekolah / Request ID
-          </label>
-          
-          <input
-            id="queryKodSekolah"
-            class="form-control"
-            placeholder="Contoh: CBA0001 atau TCFM840" />
-      </div>
-      <button id="btnQuerySearch" class="btn-primary">
-        <i class="fas fa-search"></i> Cari
-      </button>
-    </div>
-
-    <div id="queryResult" class="semak-result"></div>
-  </div>
-    </div>
-
-    <!--======================TAB 4 : MUAT TURUN================-->
-  <div id="tab-download" class="tab-content">
-  <div class="content-card">
-    <h2><i class="fas fa-download"></i> Muat Turun Bahan</h2>
-    <p class="note">
-      <i class="fas fa-info-circle"></i> 
-      Surat Pekeliling Ikhtisas (SPI) berkaitan Permohonan Kenamaan, Premis, dan Agensi.
-    </p>
-
-    <!-- DOWNLOAD CARDS -->
-    <div class="download-grid">
-      
-      <!-- Card 1: SPI 4/2023 -->
-      <div class="download-card">
-        <div class="download-icon kenamaan">
-          <i class="fas fa-award"></i>
-        </div>
-        <h4>SPI Bil. 4/2023</h4>
-        <p class="card-desc">Kenamaan & Penggunaan Premis</p>
-        <p class="card-subtitle">Mengundang Orang Kenamaan & Penggunaan Premis Oleh Pihak Luar</p>
-        <div class="card-actions">
-          <button class="btn-view" onclick="viewFileOnline('spi_bil4_2023')">
-            <i class="fas fa-eye"></i> Lihat
-          </button>
-          <button class="btn-download" onclick="downloadFile('spi_bil4_2023')">
-            <i class="fas fa-download"></i> Muat Turun
-          </button>
+      <div class="band">
+        <div class="band-sun"></div>
+        <div class="band-ring"></div>
+        <div class="band-tri"></div>
+        <div class="band-inner">
+          <div class="kicker">Query · Pembetulan</div>
+          <h2 class="band-title">BETULKAN. HANTAR SEMULA.</h2>
+          <p class="band-sub">Senarai permohonan yang memerlukan pembetulan.</p>
         </div>
       </div>
 
-      <!-- Card 2: SPI 7/1991 -->
-      <div class="download-card">
-        <div class="download-icon premis">
-          <i class="fas fa-building"></i>
-        </div>
-        <h4>SPI Bil. 7/1991</h4>
-        <p class="card-desc">Penggunaan Kemudahan Sekolah</p>
-        <p class="card-subtitle">Penggunaan Kemudahan Sekolah Oleh Pertubuhan & Persatuan Belia</p>
-        <div class="card-actions">
-          <button class="btn-view" onclick="viewFileOnline('spi_bil7_1991')">
-            <i class="fas fa-eye"></i> Lihat
-          </button>
-          <button class="btn-download" onclick="downloadFile('spi_bil7_1991')">
-            <i class="fas fa-download"></i> Muat Turun
-          </button>
-        </div>
-      </div>
-
-      <!-- Card 3: SPI 5/2018 -->
-      <div class="download-card">
-        <div class="download-icon agensi">
-          <i class="fas fa-landmark"></i>
-        </div>
-        <h4>SPI Bil. 5/2018</h4>
-        <p class="card-desc">Kebenaran Agensi Luar</p>
-        <p class="card-subtitle">Panduan Kebenaran Agensi Luar Untuk Program Di Sekolah</p>
-        <div class="card-actions">
-          <button class="btn-view" onclick="viewFileOnline('spi_bil5_2018')">
-            <i class="fas fa-eye"></i> Lihat
-          </button>
-          <button class="btn-download" onclick="downloadFile('spi_bil5_2018')">
-            <i class="fas fa-download"></i> Muat Turun
-          </button>
-        </div>
-      </div>
-
-      <!-- Card 4: SPI 12/1988 -->
-      <div class="download-card">
-        <div class="download-icon larangan">
-          <i class="fas fa-ban"></i>
-        </div>
-        <h4>SPI Bil. 12/1988</h4>
-        <p class="card-desc">Larangan Jualan</p>
-        <p class="card-subtitle">Larangan Jualan Barangan & Perkhidmatan Di Sekolah</p>
-        <div class="card-actions">
-          <button class="btn-view" onclick="viewFileOnline('spi_bil12_1988')">
-            <i class="fas fa-eye"></i> Lihat
-          </button>
-          <button class="btn-download" onclick="downloadFile('spi_bil12_1988')">
-            <i class="fas fa-download"></i> Muat Turun
-          </button>
-        </div>
-      </div>
-      
-     <!-- Card 5: Borang Permohonan -->
-          <div class="download-card">
-            <div class="download-icon borang">
-             <i class="fas fa-file-alt" style="color:#6f42c1;"></i>
+      <div class="page-wrap">
+        <div class="content-card">
+          <div class="semak-form">
+            <div class="form-group">
+              <label title="Masukkan Kod Sekolah ATAU Request ID (contoh: CBA0001 atau TCFX840)">
+                Kod Sekolah / Request ID <i class="fas fa-question-circle"></i>
+              </label>
+              <input
+                id="queryKodSekolah"
+                class="form-control"
+                placeholder="Contoh: CBA0001 atau TCFM840" />
             </div>
-            <h4>BORANG PERMOHONAN </h4>
-            <p class="card-desc">UNDANGAN/LAWATAN ORANG KENAMAAN/AHLI POLITIK</p>
-            <p class="card-subtitle">Borang berkaitan undangan/lawatan</p>
+            <button id="btnQuerySearch" class="btn-primary">
+              <i class="fas fa-search"></i> CARI
+            </button>
+          </div>
+        </div>
+
+        <div id="queryResult" class="semak-result"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: MUAT TURUN ==================== -->
+    <div id="tab-download" class="tab-content">
+      <div class="band">
+        <div class="band-sun"></div>
+        <div class="band-ring"></div>
+        <div class="band-tri"></div>
+        <div class="band-inner">
+          <div class="kicker">Muat Turun · Rujukan</div>
+          <h2 class="band-title">BACA DULU. MOHON KEMUDIAN.</h2>
+          <p class="band-sub">Surat Pekeliling Ikhtisas (SPI) berkaitan Permohonan Kenamaan, Premis, dan Agensi.</p>
+        </div>
+      </div>
+
+      <div class="page-wrap">
+        <div class="download-grid">
+
+          <!-- Card 1: SPI 4/2023 -->
+          <div class="download-card">
+            <div class="download-icon kenamaan">
+              <i class="fas fa-award"></i>
+            </div>
+            <h4>SPI BIL. 4/2023</h4>
+            <p class="card-desc">Kenamaan &amp; Penggunaan Premis</p>
+            <p class="card-subtitle">Mengundang Orang Kenamaan &amp; Penggunaan Premis Oleh Pihak Luar</p>
             <div class="card-actions">
-              <button class="btn-view" onclick="viewFileOnline('bk_ap')">
-                <i class="fas fa-eye"></i> Lihat
+              <button class="btn-view" onclick="viewFileOnline('spi_bil4_2023')">
+                <i class="fas fa-eye"></i> LIHAT
               </button>
-              <button class="btn-download" onclick="downloadFile('bk_ap')">
-                <i class="fas fa-download"></i> Muat Turun
+              <button class="btn-download" onclick="downloadFile('spi_bil4_2023')">
+                <i class="fas fa-download"></i> MUAT TURUN
               </button>
             </div>
           </div>
 
-      
-    </div>
+          <!-- Card 2: SPI 7/1991 -->
+          <div class="download-card">
+            <div class="download-icon premis">
+              <i class="fas fa-building"></i>
+            </div>
+            <h4>SPI BIL. 7/1991</h4>
+            <p class="card-desc">Penggunaan Kemudahan Sekolah</p>
+            <p class="card-subtitle">Penggunaan Kemudahan Sekolah Oleh Pertubuhan &amp; Persatuan Belia</p>
+            <div class="card-actions">
+              <button class="btn-view" onclick="viewFileOnline('spi_bil7_1991')">
+                <i class="fas fa-eye"></i> LIHAT
+              </button>
+              <button class="btn-download" onclick="downloadFile('spi_bil7_1991')">
+                <i class="fas fa-download"></i> MUAT TURUN
+              </button>
+            </div>
+          </div>
 
-    <!-- CONTACT BOX -->
-    <div class="contact-box" style="margin-top: 3rem;">
-      <h4><i class="fas fa-phone-alt"></i> Bantuan/Pertanyaan</h4>
-      <p>Untuk sebarang pertanyaan atau bantuan, sila hubungi:</p>
-      <div class="contact-details">
-        <p><i class="fas fa-building"></i> <strong>09-5715700</strong></p>
-        <p><i class="fas fa-map-marker-alt"></i>Unit Swasta, Sektor Pengurusan Sekolah</p>
-        <p><i class="fas fa-map-marker-alt"></i> Jabatan Pendidikan Negeri Pahang</p>
+          <!-- Card 3: SPI 5/2018 -->
+          <div class="download-card">
+            <div class="download-icon agensi">
+              <i class="fas fa-landmark"></i>
+            </div>
+            <h4>SPI BIL. 5/2018</h4>
+            <p class="card-desc">Kebenaran Agensi Luar</p>
+            <p class="card-subtitle">Panduan Kebenaran Agensi Luar Untuk Program Di Sekolah</p>
+            <div class="card-actions">
+              <button class="btn-view" onclick="viewFileOnline('spi_bil5_2018')">
+                <i class="fas fa-eye"></i> LIHAT
+              </button>
+              <button class="btn-download" onclick="downloadFile('spi_bil5_2018')">
+                <i class="fas fa-download"></i> MUAT TURUN
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4: SPI 12/1988 -->
+          <div class="download-card">
+            <div class="download-icon larangan">
+              <i class="fas fa-ban"></i>
+            </div>
+            <h4>SPI BIL. 12/1988</h4>
+            <p class="card-desc">Larangan Jualan</p>
+            <p class="card-subtitle">Larangan Jualan Barangan &amp; Perkhidmatan Di Sekolah</p>
+            <div class="card-actions">
+              <button class="btn-view" onclick="viewFileOnline('spi_bil12_1988')">
+                <i class="fas fa-eye"></i> LIHAT
+              </button>
+              <button class="btn-download" onclick="downloadFile('spi_bil12_1988')">
+                <i class="fas fa-download"></i> MUAT TURUN
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 5: Borang Permohonan -->
+          <div class="download-card">
+            <div class="download-icon borang">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <h4>BORANG PERMOHONAN</h4>
+            <p class="card-desc">Undangan/Lawatan Orang Kenamaan/Ahli Politik</p>
+            <p class="card-subtitle">Borang berkaitan undangan/lawatan</p>
+            <div class="card-actions">
+              <button class="btn-view" onclick="viewFileOnline('bk_ap')">
+                <i class="fas fa-eye"></i> LIHAT
+              </button>
+              <button class="btn-download" onclick="downloadFile('bk_ap')">
+                <i class="fas fa-download"></i> MUAT TURUN
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTACT BOX -->
+          <div class="contact-box">
+            <h4>Bantuan / Pertanyaan</h4>
+            <div class="contact-details">
+              <p><strong>09-5715700</strong></p>
+              <p>Untuk sebarang pertanyaan atau bantuan, sila hubungi:</p>
+              <p><i class="fas fa-building"></i> Unit Swasta, Sektor Pengurusan Sekolah</p>
+              <p><i class="fas fa-map-marker-alt"></i> Jabatan Pendidikan Negeri Pahang</p>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
 
-  </div>
-</div>
-
-  </div>
-<!-- ==================== TAB 5: ANALISIS ==================== -->
+    <!-- ==================== TAB 5: ANALISIS ==================== -->
     <div id="tab-analisis" class="tab-content">
-      <div class="content-card">
-        <h2><i class="fas fa-chart-bar"></i> Dashboard Analisis</h2>
-        <p class="note">Statistik ringkas permohonan dalam sistem.</p>
+      <div class="band">
+        <div class="band-sun"></div>
+        <div class="band-ring"></div>
+        <div class="band-tri"></div>
+        <div class="band-inner">
+          <div class="kicker">Analisis · Statistik</div>
+          <h2 class="band-title">NOMBOR BERCAKAP.</h2>
+          <p class="band-sub">Statistik ringkas permohonan dalam sistem.</p>
+        </div>
+      </div>
 
+      <div class="page-wrap">
         <!-- Statistics Cards -->
-        <div id="statsCards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+        <div id="statsCards" class="stat-grid">
           <!-- Will be populated by JavaScript -->
         </div>
 
-        <!-- Breakdown by Category -->
-        <div style="margin-top: 3rem;">
-          <h3 style="color: #D4AF37; margin-bottom: 1rem;">
-            <i class="fas fa-layer-group"></i> Permohonan Mengikut Kategori
-          </h3>
-          <div id="categoryBreakdown"></div>
+        <div class="panel-grid">
+          <div class="panel-stack">
+            <!-- Breakdown by Category -->
+            <div class="panel">
+              <h3><i class="fas fa-layer-group"></i> PERMOHONAN MENGIKUT KATEGORI</h3>
+              <div id="categoryBreakdown"></div>
+            </div>
+
+            <!-- Breakdown by Status -->
+            <div class="panel">
+              <h3><i class="fas fa-tasks"></i> PERMOHONAN MENGIKUT STATUS</h3>
+              <div id="statusBreakdown"></div>
+            </div>
+          </div>
+
+          <!-- Breakdown by District -->
+          <div class="panel">
+            <h3><i class="fas fa-map-marked-alt"></i> PERMOHONAN MENGIKUT DAERAH</h3>
+            <div id="districtBreakdown"></div>
+          </div>
         </div>
 
-        <!-- Breakdown by District -->
-        <div style="margin-top: 3rem;">
-          <h3 style="color: #D4AF37; margin-bottom: 1rem;">
-            <i class="fas fa-map-marked-alt"></i> Permohonan Mengikut Daerah
-          </h3>
-          <div id="districtBreakdown"></div>
-        </div>
-
-        <!-- Breakdown by Status -->
-        <div style="margin-top: 3rem;">
-          <h3 style="color: #D4AF37; margin-bottom: 1rem;">
-            <i class="fas fa-tasks"></i> Permohonan Mengikut Status
-          </h3>
-          <div id="statusBreakdown"></div>
-        </div>
-
-        <button id="btnRefreshAnalysis" class="btn-primary" style="margin-top: 2rem;">
-          <i class="fas fa-sync-alt"></i> Refresh Data
+        <button id="btnRefreshAnalysis" class="btn-primary mt-4">
+          <i class="fas fa-sync-alt"></i> REFRESH DATA
         </button>
       </div>
     </div>
 
-  </div>
-  <!-- SCHOOL LOOKUP MODAL -->
-<div id="schoolLookupModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; overflow-y: auto;">
-  <div style="max-width: 800px; margin: 50px auto; background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-    
-    <!-- Header -->
-    <div style="background: #D4AF37; color: white; padding: 1.5rem; border-radius: 10px 10px 0 0; display: flex; justify-content: space-between; align-items: center;">
-      <h3 style="margin: 0;"><i class="fas fa-search"></i> Cari Sekolah</h3>
-      <button onclick="closeSchoolLookup()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">&times;</button>
-    </div>
-    
-    <!-- Search & Filters -->
-    <div style="padding: 1.5rem; border-bottom: 1px solid #E5E7EB;">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
-        <div>
-          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
-            <i class="fas fa-map-marker-alt"></i> Daerah
-          </label>
-          <select id="lookupFilterDaerah" class="form-control" onchange="filterSchools()">
-            <option value="">Semua Daerah</option>
-          </select>
-        </div>
-        <div>
-          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
-            <i class="fas fa-graduation-cap"></i> Peringkat
-          </label>
-          <select id="lookupFilterPeringkat" class="form-control" onchange="filterSchools()">
-            <option value="">Semua Peringkat</option>
-            <option value="RENDAH">Rendah</option>
-            <option value="MENENGAH">Menengah</option>
-          </select>
-        </div>
-      </div>
-      
-      <div>
-        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
-          <i class="fas fa-school"></i> Cari Nama Sekolah
-        </label>
-        <input type="text" id="lookupSearchName" class="form-control" placeholder="Taip nama sekolah..." onkeyup="filterSchools()" />
-      </div>
-      
-      <div style="margin-top: 1rem; padding: 0.75rem; background: #FEF3C7; border-left: 4px solid #F59E0B; border-radius: 4px;">
-        <small style="color: #92400E;">
-          <i class="fas fa-info-circle"></i> <strong>Jumlah:</strong> <span id="lookupCount">0</span> sekolah dijumpai
-        </small>
-      </div>
-    </div>
-    
-    <!-- Results Table -->
-    <div style="padding: 1.5rem; max-height: 400px; overflow-y: auto;">
-      <div id="lookupResults">
-        <p style="text-align: center; color: #666;">Memuatkan senarai sekolah...</p>
-      </div>
-    </div>
-    
-  </div>
-</div>
+  </main>
 
-<!-- FOOTER -->
+  <!-- SCHOOL LOOKUP MODAL -->
+  <div id="schoolLookupModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-search"></i> CARI SEKOLAH</h3>
+        <button class="modal-close" onclick="closeSchoolLookup()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> Daerah</label>
+            <select id="lookupFilterDaerah" class="form-control" onchange="filterSchools()">
+              <option value="">Semua Daerah</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-graduation-cap"></i> Peringkat</label>
+            <select id="lookupFilterPeringkat" class="form-control" onchange="filterSchools()">
+              <option value="">Semua Peringkat</option>
+              <option value="RENDAH">Rendah</option>
+              <option value="MENENGAH">Menengah</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-school"></i> Cari Nama Sekolah</label>
+          <input type="text" id="lookupSearchName" class="form-control" placeholder="Taip nama sekolah..." onkeyup="filterSchools()" />
+        </div>
+
+        <div class="modal-count">
+          <strong>JUMLAH</strong> <span><span id="lookupCount">0</span> sekolah dijumpai</span>
+        </div>
+      </div>
+
+      <div class="modal-body modal-scroll">
+        <div id="lookupResults">
+          <p class="no-data">Memuatkan senarai sekolah...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INFO PPD / NEGERI (AGENSI SAHAJA) -->
+  <div id="ppdInfoModal" class="modal-overlay">
+    <div class="modal-box small">
+      <div class="modal-head">
+        <h3><i class="fas fa-map-marker-alt"></i> SENARAI PPD &amp; NEGERI</h3>
+        <button class="modal-close" onclick="closePpdInfoModal()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="code-title">KOD DAERAH (11)</div>
+        <ul class="code-list">
+          <li><b>A010</b> BENTONG</li>
+          <li><b>K200</b> BERA</li>
+          <li><b>B020</b> CAMERON HIGHLANDS</li>
+          <li><b>C030</b> JERANTUT</li>
+          <li><b>E050</b> KUANTAN</li>
+          <li><b>D040</b> LIPIS</li>
+          <li><b>J100</b> MARAN</li>
+          <li><b>F060</b> PEKAN</li>
+          <li><b>G070</b> RAUB</li>
+          <li><b>I090</b> ROMPIN</li>
+          <li><b>H080</b> TEMERLOH</li>
+        </ul>
+
+        <div class="code-title">KOD NEGERI</div>
+        <div class="code-state">C010 — PAHANG</div>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="main-footer">
-    <p>&copy; 2025 Sektor Pengurusan Sekolah. Semua hak cipta terpelihara.</p>
-    <p>Jabatan Pendidikan Negeri Pahang</p>
+    <div class="footer-strip"><span></span><span></span><span></span></div>
+    <div class="footer-text">
+      <div class="footer-text-inner">
+        <span>&copy; Sektor Pengurusan Sekolah · <b>Jabatan Pendidikan Negeri Pahang</b></span>
+        <span>Unit Swasta · 09-5715700</span>
+      </div>
+    </div>
   </footer>
 
   <!-- LOAD JAVASCRIPT FILES -->
@@ -1125,79 +1261,5 @@
   <script src="js/query.js"></script>
   <script src="js/download.js"></script>
 
-  <!-- MODAL: INFO PPD / NEGERI (AGENSI SAHAJA) -->
-<div id="ppdInfoModal"
-     style="display:none; position:fixed; inset:0;
-            background:rgba(0,0,0,.5); z-index:10000;">
-  <div style="max-width:600px; margin:8vh auto; background:#fff;
-              border-radius:10px; overflow:hidden;">
-    
-    <div style="background:#D4AF37; color:#fff; padding:1rem 1.25rem;
-                display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0;">
-        <i class="fas fa-map-marker-alt"></i> Senarai PPD & Negeri
-      </h3>
-      <button onclick="closePpdInfoModal()"
-              style="background:none; border:none; color:white;
-                     font-size:1.5rem; cursor:pointer;">&times;</button>
-    </div>
-
-    <div style="padding:1.5rem;">
-      <h4>📍 KOD DAERAH (11)</h4>
-      <ul style="columns:2; margin-left:1.2rem; line-height:1.8;">
-        <li>A010 - BENTONG</li>
-        <li>K200 - BERA</li>
-        <li>B020 - CAMERON HIGHLANDS</li>
-        <li>C030 - JERANTUT</li>
-        <li>E050 - KUANTAN</li>
-        <li>D040 - LIPIS</li>
-        <li>J100 - MARAN</li>
-        <li>F060 - PEKAN</li>
-        <li>G070 - RAUB</li>
-        <li>I090 - ROMPIN</li>
-        <li>H080 - TEMERLOH</li>
-      </ul>
-
-      <h4 style="margin-top:1rem;">🏢 KOD NEGERI </h4>
-      <div style="background:#FEF3C7; padding:.75rem; border-radius:6px;">
-        C010 - PAHANG
-      </div>
-    </div>
-  </div>
-</div>
-
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

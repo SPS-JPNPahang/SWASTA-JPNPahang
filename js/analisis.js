@@ -70,34 +70,20 @@ whenReady(() => {
     const statsCardsDiv = document.getElementById('statsCards');
     
     statsCardsDiv.innerHTML = `
-      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-        <div style="font-size: 2.5rem; font-weight: bold;">${total}</div>
-        <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">JUMLAH PERMOHONAN</div>
-      </div>
-      
-      <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-        <div style="font-size: 2.5rem; font-weight: bold;">${baru}</div>
-        <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">BARU</div>
-      </div>
-      
-      <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-        <div style="font-size: 2.5rem; font-weight: bold;">${query}</div>
-        <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">QUERY</div>
-      </div>
-      
-      <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-        <div style="font-size: 2.5rem; font-weight: bold;">${disahkan}</div>
-        <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">DISAHKAN</div>
-      </div>
-      
-      <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-        <div style="font-size: 2.5rem; font-weight: bold;">${lulus}</div>
-        <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">LULUS</div>
-      </div>
-      
-      <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
-        <div style="font-size: 2.5rem; font-weight: bold;">${tolak}</div>
-        <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">DITOLAK</div>
+      ${statCard(total, 'JUMLAH', '#1B1B1B')}
+      ${statCard(baru, 'BARU', '#8A8170')}
+      ${statCard(query, 'QUERY', '#E3A72F')}
+      ${statCard(disahkan, 'DISAHKAN', '#2F5D8A')}
+      ${statCard(lulus, 'LULUS', '#2F6B3B')}
+      ${statCard(tolak, 'DITOLAK', '#B23A2A')}
+    `;
+  }
+
+  function statCard(value, label, color) {
+    return `
+      <div class="stat-card" style="--stat-color:${color};">
+        <div class="stat-num">${value}</div>
+        <div class="stat-label">${label}</div>
       </div>
     `;
   }
@@ -111,9 +97,9 @@ whenReady(() => {
     const categoryDiv = document.getElementById('categoryBreakdown');
     
     categoryDiv.innerHTML = `
-      ${createBarChart('Kenamaan', kenamaan, total, '#D4AF37')}
-      ${createBarChart('Agensi', agensi, total, '#3B82F6')}
-      ${createBarChart('Premis', premis, total, '#10B981')}
+      ${createBarChart('Kenamaan', kenamaan, total, '#B23A2A')}
+      ${createBarChart('Agensi', agensi, total, '#E3A72F')}
+      ${createBarChart('Premis', premis, total, '#1B1B1B')}
     `;
   }
   
@@ -131,8 +117,9 @@ whenReady(() => {
     const districtDiv = document.getElementById('districtBreakdown');
     
     let html = '';
-    sorted.forEach(([daerah, count]) => {
-      html += createBarChart(daerah, count, total, '#6366F1');
+    const districtColors = ['#B23A2A', '#E3A72F', '#1B1B1B'];
+    sorted.forEach(([daerah, count], i) => {
+      html += createBarChart(daerah, count, total, districtColors[i % 3]);
     });
     
     districtDiv.innerHTML = html;
@@ -162,13 +149,13 @@ whenReady(() => {
     const percentage = ((value / total) * 100).toFixed(1);
     
     return `
-      <div style="margin-bottom: 1.5rem;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-          <span style="font-weight: 600;">${label}</span>
-          <span style="color: #666;">${value} (${percentage}%)</span>
+      <div class="bar-row">
+        <div class="bar-top">
+          <span>${label}</span>
+          <span>${value} (${percentage}%)</span>
         </div>
-        <div style="background: #E5E7EB; height: 30px; border-radius: 5px; overflow: hidden;">
-          <div style="background: ${color}; height: 100%; width: ${percentage}%; transition: width 0.3s ease;"></div>
+        <div class="bar-track">
+          <div class="bar-fill" style="background: ${color}; width: ${percentage}%;"></div>
         </div>
       </div>
     `;
@@ -176,14 +163,14 @@ whenReady(() => {
   
   function getStatusColor(status) {
     const colorMap = {
-      'Baru': '#F59E0B',
-      'Query': '#EF4444',
-      'Disahkan': '#3B82F6',
-      'Lulus': '#10B981',
-      'Tolak': '#DC2626',
-      'Ditolak': '#DC2626'
+      'Baru': '#8A8170',
+      'Query': '#E3A72F',
+      'Disahkan': '#2F5D8A',
+      'Lulus': '#2F6B3B',
+      'Tolak': '#B23A2A',
+      'Ditolak': '#B23A2A'
     };
-    return colorMap[status] || '#6B7280';
+    return colorMap[status] || '#5A5346';
   }
   
   console.log('✅ analisis.js loaded');
