@@ -211,6 +211,37 @@ function formatDate(dateStr) {
   return day + '/' + month + '/' + year;
 }
 
+function formatTarikhDetail(val) {
+  const d = new Date(val);
+  if (isNaN(d.getTime())) return val;
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: '2-digit', year: 'numeric'
+  }).format(d);
+}
+
+function formatMasaDetail(val) {
+  const d = new Date(val);
+  if (isNaN(d.getTime())) return val;
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kuala_Lumpur', hour: 'numeric', minute: '2-digit', hour12: false
+  }).formatToParts(d);
+  const h = parseInt(parts.find(p => p.type === 'hour').value, 10);
+  const m = parts.find(p => p.type === 'minute').value;
+  let period = 'PAGI', dh = h;
+  if (h === 0) { dh = 12; period = 'TENGAH MALAM'; }
+  else if (h === 12) { period = 'TENGAH HARI'; }
+  else if (h > 12) { dh = h - 12; period = 'PETANG'; }
+  return dh + ':' + m + ' ' + period;
+}
+
+function formatNilaiDetail(key, val) {
+  if (typeof val !== 'string') return val;
+  const isIso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(val);
+  if (!isIso) return val;
+  if (key.indexOf('Masa') === 0) return formatMasaDetail(val);
+  return formatTarikhDetail(val);
+}
+
 /* ========================= VIEW APPLICATION DETAILS ========================= */
 window.viewApplication = async function(requestId) {
   try {
@@ -267,7 +298,7 @@ function showApplicationDetails(data) {
     } else if (data[key] && !key.includes('URL') && key !== 'SuratKelulusan') {
       html += '<tr>';
       html += '<td>' + key + '</td>';
-      html += '<td>' + data[key] + '</td>';
+      html += '<td>' + formatNilaiDetail(key, data[key]) + '</td>';
       html += '</tr>';
     }
   });
