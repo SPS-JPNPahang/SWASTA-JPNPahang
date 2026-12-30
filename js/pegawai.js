@@ -63,6 +63,7 @@ async function handleLogin() {
 
     if (result && result.success) {
       currentOfficerRole = result.role; // 'semak', 'lulus', or 'ppd'
+      window.PEGAWAI_TOKEN = result.token || null; // 🔒 simpan kunci
       
       if (result.role === 'ppd') {
         currentPpdDaerah = result.daerah;
@@ -122,6 +123,7 @@ function showDashboard() {
 // Logout
 btnPegawaiLogout.addEventListener('click', () => {
   currentOfficerRole = null;
+  window.PEGAWAI_TOKEN = null; // 🔒 buang kunci
   currentApplications = [];
   pegawaiPasswordInput.value = '';
   pegawaiLoginDiv.style.display = 'flex';
@@ -142,6 +144,7 @@ const btnPpdLogout = document.getElementById('btnPpdLogout');
 if (btnPpdLogout) {
   btnPpdLogout.addEventListener('click', () => {
     currentOfficerRole = null;
+    window.PEGAWAI_TOKEN = null; // 🔒 buang kunci
     currentApplications = [];
     currentPpdDaerah = null;
     ppdAllData = [];
@@ -681,6 +684,7 @@ async function sendQuery(requestId) {
       method: 'POST',
       body: JSON.stringify({
         action: 'updateStatus',
+        token: window.PEGAWAI_TOKEN, // 🔒
         requestId,
         newStatus: 'Query',
         note: note.trim()
@@ -753,6 +757,7 @@ async function sahkan(requestId) {
       method: 'POST',
       body: JSON.stringify({
         action: 'sahkan',
+        token: window.PEGAWAI_TOKEN, // 🔒
         requestId,
         jilid: formValues.jilid,
         bilSurat: formValues.bilSurat,
@@ -982,6 +987,7 @@ async function tolakPremis(requestId) {
       method: 'POST',
       body: JSON.stringify({
         action: 'tolakPremis',
+        token: window.PEGAWAI_TOKEN, // 🔒
         requestId,
         jilid: formValues.jilid,
         bilSurat: formValues.bilSurat,
@@ -1084,6 +1090,7 @@ async function tolakAgensi(requestId) {
       method: 'POST',
       body: JSON.stringify({
         action: 'tolakAgensi',
+        token: window.PEGAWAI_TOKEN, // 🔒
         requestId,
         jilid: formValues.jilid,
         bilSurat: formValues.bilSurat,
@@ -1138,6 +1145,7 @@ async function approveLetter(requestId, action) {
       method: 'POST',
       body: JSON.stringify({
         action: 'approveLetter',
+        token: window.PEGAWAI_TOKEN, // 🔒
         requestId,
         status: action
       })
@@ -1208,6 +1216,7 @@ async function bulkApprove() {
       method: 'POST',
       body: JSON.stringify({
         action: 'bulkApprove',
+        token: window.PEGAWAI_TOKEN, // 🔒
         requestIds: ids
       })
     });
