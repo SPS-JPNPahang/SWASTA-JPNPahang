@@ -9,6 +9,10 @@ function buildGET(action, params = {}) {
   Object.keys(params).forEach(key => {
     url += '&' + key + '=' + encodeURIComponent(params[key]);
   });
+  // 🔒 Hantar kunci pegawai (jika sudah log masuk)
+  if (window.PEGAWAI_TOKEN) {
+    url += '&token=' + encodeURIComponent(window.PEGAWAI_TOKEN);
+  }
   return url;
 }
 
